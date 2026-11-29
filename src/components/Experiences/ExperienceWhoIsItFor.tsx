@@ -1,4 +1,5 @@
-import { Experience } from '@/types/experience'
+import type { Experience } from '@/types/experience'
+import { BespokeLotusIcon } from '@/components/Shared/CardIcons'
 
 interface Props {
   experience: Experience
@@ -14,19 +15,22 @@ export default function ExperienceWhoIsItFor({
   }
 
   return (
-    <section className={`my-16 sm:my-20 ${className}`}>
-      <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-4'>
-        <header>
-          <p className='text-xs font-semibold uppercase tracking-[0.22em] text-amethyst mb-1'>
+    <section className={`space-y-4 sm:space-y-6 ${className}`}>
+      <header className='space-y-1 sm:space-y-1.5'>
+        <div className='flex items-center gap-2 text-gold-deep'>
+          <BespokeLotusIcon className='w-3.5 h-3.5 text-gold' />
+          <p className='text-xs font-semibold uppercase tracking-widest text-gold-deep'>
             Traveller Suitability
           </p>
-          <h2 className='font-serif text-2xl sm:text-3xl font-normal text-ink'>
-            Who Is It For?
-          </h2>
-        </header>
+        </div>
+        <h2 className='font-serif text-2xl md:text-3xl lg:text-4xl font-normal text-ink tracking-tight leading-tight -ml-[2px]'>
+          Who Is It For?
+        </h2>
+      </header>
 
+      <div className='rounded-2xl border border-line bg-ivory/50 p-5 sm:p-7'>
         <div
-          className='prose-editorial p-6 rounded border border-line bg-paper'
+          className='prose-editorial text-[15px] sm:text-base text-ink/80 leading-relaxed font-light [&>p]:mb-2.5 [&>p:last-child]:mb-0'
           dangerouslySetInnerHTML={{
             __html: experience.whoIsItFor,
           }}
