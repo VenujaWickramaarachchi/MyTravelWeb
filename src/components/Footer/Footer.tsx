@@ -10,39 +10,48 @@ export default function Footer({ settings }: FooterProps) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className='bg-violet-deep text-ivory border-t border-white/10'>
-      {/* Main Footer Content */}
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-12'>
-        <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-10 lg:gap-8'>
+    <footer className='bg-[#1A102B] text-[#FAF9F6]'>
+      {/* Subtle tonal top band transition without harsh border */}
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14'>
+        <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10'>
           {/* Brand Col */}
-          <div className='lg:col-span-2 space-y-4'>
-            <Link href='/' aria-label='Viora Lanka Home'>
+          <div className='sm:col-span-2 lg:col-span-4 space-y-5'>
+            <Link href='/' aria-label='Viora Lanka Home' className='inline-block'>
               <BrandMark logo={settings?.footerLogo || settings?.siteLogo} light />
             </Link>
-            <p className='text-lilac text-sm leading-relaxed max-w-sm pt-2'>
+            <p className='text-[#FAF9F6]/70 text-sm leading-relaxed max-w-sm font-light'>
               {settings?.footerDescription ||
                 'Discover Sri Lanka through meaningful journeys, unforgettable experiences, and carefully crafted tailor-made travel across the island.'}
             </p>
-            {/* Contact details if available */}
-            <div className='pt-2 space-y-1.5 text-xs text-lilac/90'>
+            <div className='pt-1 space-y-1.5 text-xs text-[#FAF9F6]/75'>
               {settings?.phone && (
                 <p>
-                  <span className='text-ivory font-medium'>Phone:</span>{' '}
-                  <a href={`tel:${settings.phone}`} className='hover:text-gold transition-colors'>
+                  <span className='text-[#C8A24A] uppercase tracking-[0.14em] text-[10px] font-semibold mr-2'>
+                    Tel
+                  </span>
+                  <a
+                    href={`tel:${settings.phone}`}
+                    className='hover:text-[#D4AF37] transition-colors'
+                  >
                     {settings.phone}
                   </a>
                 </p>
               )}
               {settings?.email && (
                 <p>
-                  <span className='text-ivory font-medium'>Email:</span>{' '}
-                  <a href={`mailto:${settings.email}`} className='hover:text-gold transition-colors'>
+                  <span className='text-[#C8A24A] uppercase tracking-[0.14em] text-[10px] font-semibold mr-2'>
+                    Email
+                  </span>
+                  <a
+                    href={`mailto:${settings.email}`}
+                    className='hover:text-[#D4AF37] transition-colors'
+                  >
                     {settings.email}
                   </a>
                 </p>
               )}
               {settings?.businessAddress && (
-                <p className='text-lilac/80 pt-1'>
+                <p className='text-[#FAF9F6]/55 pt-1 font-light'>
                   {settings.businessAddress}
                 </p>
               )}
@@ -50,38 +59,38 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           {/* Explore Col */}
-          <div>
-            <h3 className='font-serif text-lg font-medium text-ivory mb-4 tracking-wide'>
+          <div className='lg:col-span-2'>
+            <h3 className='text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C8A24A] mb-5 font-sans'>
               Explore
             </h3>
-            <ul className='space-y-2.5 text-sm'>
+            <ul className='space-y-3 text-sm font-light'>
               <li>
-                <Link href='/destinations' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/destinations' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Destinations
                 </Link>
               </li>
               <li>
-                <Link href='/tours' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/tours' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Tours
                 </Link>
               </li>
               <li>
-                <Link href='/experiences' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/experiences' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Experiences
                 </Link>
               </li>
               <li>
-                <Link href='/attractions' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/attractions' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Attractions
                 </Link>
               </li>
               <li>
-                <Link href='/accommodations' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/accommodations' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Accommodations
                 </Link>
               </li>
               <li>
-                <Link href='/itineraries' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/itineraries' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Itineraries
                 </Link>
               </li>
@@ -89,33 +98,33 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           {/* Discover Col */}
-          <div>
-            <h3 className='font-serif text-lg font-medium text-ivory mb-4 tracking-wide'>
+          <div className='lg:col-span-3'>
+            <h3 className='text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C8A24A] mb-5 font-sans'>
               Discover
             </h3>
-            <ul className='space-y-2.5 text-sm'>
+            <ul className='space-y-3 text-sm font-light'>
               <li>
-                <Link href='/travel-guides' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/travel-guides' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Travel Guides
                 </Link>
               </li>
               <li>
-                <Link href='/faqs' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/faqs' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   FAQs
                 </Link>
               </li>
               <li>
-                <Link href='/our-story' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/our-story' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   About Us
                 </Link>
               </li>
               <li>
-                <Link href='/contact' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/contact' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Contact
                 </Link>
               </li>
               <li>
-                <Link href='/search' className='text-lilac hover:text-gold transition-colors'>
+                <Link href='/search' className='text-[#FAF9F6]/75 hover:text-[#D4AF37] transition-colors'>
                   Search
                 </Link>
               </li>
@@ -123,44 +132,46 @@ export default function Footer({ settings }: FooterProps) {
           </div>
 
           {/* Plan Your Trip Col */}
-          <div>
-            <h3 className='font-serif text-lg font-medium text-ivory mb-4 tracking-wide'>
-              Plan Your Trip
-            </h3>
-            <p className='text-lilac text-sm mb-4 leading-relaxed'>
-              Ready to explore Sri Lanka? Start designing your tailor-made holiday.
-            </p>
-            <Link
-              href='/contact'
-              className='inline-block px-4 py-2.5 text-sm font-semibold text-ink bg-gold hover:bg-gold-deep rounded transition-colors duration-150'
-            >
-              Plan Your Trip
-            </Link>
+          <div className='lg:col-span-3 space-y-5'>
+            <div>
+              <h3 className='text-[11px] uppercase tracking-[0.22em] font-semibold text-[#C8A24A] mb-4 font-sans'>
+                Private Concierge
+              </h3>
+              <p className='text-[#FAF9F6]/70 text-sm mb-5 leading-relaxed font-light'>
+                Ready to explore Sri Lanka? Begin crafting your bespoke, privately guided island itinerary.
+              </p>
+              <Link
+                href='/contact'
+                className='inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-[#1A102B] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors duration-300'
+              >
+                <span>Plan Your Trip</span>
+                <span aria-hidden='true'>→</span>
+              </Link>
+            </div>
 
-            {/* Social Links */}
             {(settings?.facebookUrl || settings?.instagramUrl || settings?.youtubeUrl || settings?.tiktokUrl) && (
-              <div className='pt-6'>
-                <p className='text-xs uppercase tracking-widest text-lilac/70 mb-2 font-medium'>
+              <div className='pt-2'>
+                <p className='text-[10px] uppercase tracking-[0.2em] text-[#FAF9F6]/50 mb-2.5 font-medium'>
                   Follow Us
                 </p>
-                <div className='flex flex-wrap gap-3 text-xs text-lilac'>
+                <div className='flex flex-wrap gap-4 text-xs text-[#FAF9F6]/75'>
                   {settings.facebookUrl && (
-                    <a href={settings.facebookUrl} target='_blank' rel='noopener noreferrer' className='hover:text-gold'>
+                    <a href={settings.facebookUrl} target='_blank' rel='noopener noreferrer' className='hover:text-[#D4AF37] transition-colors'>
                       Facebook
                     </a>
                   )}
                   {settings.instagramUrl && (
-                    <a href={settings.instagramUrl} target='_blank' rel='noopener noreferrer' className='hover:text-gold'>
+                    <a href={settings.instagramUrl} target='_blank' rel='noopener noreferrer' className='hover:text-[#D4AF37] transition-colors'>
                       Instagram
                     </a>
                   )}
                   {settings.youtubeUrl && (
-                    <a href={settings.youtubeUrl} target='_blank' rel='noopener noreferrer' className='hover:text-gold'>
+                    <a href={settings.youtubeUrl} target='_blank' rel='noopener noreferrer' className='hover:text-[#D4AF37] transition-colors'>
                       YouTube
                     </a>
                   )}
                   {settings.tiktokUrl && (
-                    <a href={settings.tiktokUrl} target='_blank' rel='noopener noreferrer' className='hover:text-gold'>
+                    <a href={settings.tiktokUrl} target='_blank' rel='noopener noreferrer' className='hover:text-[#D4AF37] transition-colors'>
                       TikTok
                     </a>
                   )}
@@ -171,20 +182,20 @@ export default function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className='mt-16 pt-8 border-t border-white/10 flex flex-col md:flex-row items-center justify-between text-xs text-lilac/70 gap-4'>
-          <p>
+        <div className='mt-16 pt-8 bg-[#1A102B] flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#FAF9F6]/55 gap-4'>
+          <p className='font-light'>
             {settings?.copyrightText ||
               `© ${currentYear} Viora Lanka. All rights reserved.`}
           </p>
 
-          <div className='flex flex-wrap gap-6'>
-            <Link href='/privacy-policy' className='hover:text-ivory transition-colors'>
+          <div className='flex flex-wrap gap-6 font-light'>
+            <Link href='/privacy-policy' className='hover:text-[#FAF9F6] transition-colors'>
               Privacy Policy
             </Link>
-            <Link href='/terms-conditions' className='hover:text-ivory transition-colors'>
+            <Link href='/terms-conditions' className='hover:text-[#FAF9F6] transition-colors'>
               Terms & Conditions
             </Link>
-            <Link href='/cookie-policy' className='hover:text-ivory transition-colors'>
+            <Link href='/cookie-policy' className='hover:text-[#FAF9F6] transition-colors'>
               Cookie Policy
             </Link>
           </div>

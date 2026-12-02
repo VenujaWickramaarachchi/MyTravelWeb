@@ -5,13 +5,17 @@ import React, { useRef, useState, useEffect, useCallback } from 'react'
 interface HomeEntityCarouselProps {
   children: React.ReactNode
   ariaLabel?: string
-  aspectRatio?: '4/3' | '1/1' | '4/5'
+  aspectRatio?: '3/4' | '4/3' | '16/10' | '1/1' | '4/5' | 'auto'
+  cardWidthClass?: string
+  dark?: boolean
 }
 
 export default function HomeEntityCarousel({
   children,
   ariaLabel = 'Editorial card carousel',
-  aspectRatio = '4/3',
+  aspectRatio = 'auto',
+  cardWidthClass = 'w-[clamp(270px,80vw,340px)] sm:w-[clamp(280px,43vw,350px)] lg:w-[clamp(290px,27vw,350px)] xl:w-[clamp(300px,22vw,360px)]',
+  dark = false,
 }: HomeEntityCarouselProps) {
   const containerRef = useRef<HTMLDivElement>(null)
   const isHoveredRef = useRef(false)
@@ -43,15 +47,14 @@ export default function HomeEntityCarousel({
       return width
     }
 
-    // Fallback: estimate from first card + gap
     const firstItem = items[0]
-    const gap = window.innerWidth >= 1024 ? 24 : 16
-    const estimated = ((firstItem?.offsetWidth || 280) + gap) * itemCount
+    const gap = window.innerWidth >= 1024 ? 28 : 16
+    const estimated = ((firstItem?.offsetWidth || 300) + gap) * itemCount
     setWidthRef.current = estimated
     return estimated
   }, [itemCount, isInfinite])
 
-  // Continuous smooth glide animation loop
+  // Continuous smooth glide animation loop (Right-to-Left flow)
   useEffect(() => {
     if (!isInfinite) return
     const el = containerRef.current
@@ -65,7 +68,7 @@ export default function HomeEntityCarousel({
 
     let animationFrameId: number
 
-    // Calm, luxury editorial drift speed (~32px per second at 60fps)
+    // Calm, luxury editorial drift speed
     const speed = 0.52
 
     const tick = () => {
@@ -79,7 +82,6 @@ export default function HomeEntityCarousel({
       ) {
         posRef.current += speed
 
-        // When Set 0 fully passes and Item 0 of Set 1 aligns, normalize back to 0
         if (posRef.current >= setWidth) {
           posRef.current -= setWidth
         }
@@ -90,7 +92,6 @@ export default function HomeEntityCarousel({
       animationFrameId = requestAnimationFrame(tick)
     }
 
-    // Initial measurement after mount
     const measureTimer = setTimeout(() => {
       updateSetWidth()
       animationFrameId = requestAnimationFrame(tick)
@@ -154,11 +155,10 @@ export default function HomeEntityCarousel({
     }
 
     const item = el.querySelector<HTMLElement>('.carousel-snap-item')
-    const cardWidth = item?.offsetWidth || 280
-    const gap = window.innerWidth >= 1024 ? 24 : 16
+    const cardWidth = item?.offsetWidth || 300
+    const gap = window.innerWidth >= 1024 ? 28 : 16
     const delta = (cardWidth + gap) * (direction === 'left' ? -1 : 1)
 
-    // Pre-wrap if moving left near the start
     if (direction === 'left' && el.scrollLeft < Math.abs(delta)) {
       el.scrollLeft += setWidth
     }
@@ -173,6 +173,23 @@ export default function HomeEntityCarousel({
       isInteractingRef.current = false
     }, 1000)
   }
+
+  const aspectClass =
+    aspectRatio === '3/4'
+      ? 'aspect-[3/4]'
+      : aspectRatio === '4/3'
+        ? 'aspect-[4/3]'
+        : aspectRatio === '16/10'
+          ? 'aspect-[16/10]'
+          : aspectRatio === '1/1'
+            ? 'aspect-square'
+            : aspectRatio === '4/5'
+              ? 'aspect-[4/5]'
+              : 'h-auto'
+
+  const buttonClass = dark
+    ? 'flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FAF9F6] transition-colors duration-300 hover:bg-[#C8A24A] hover:text-[#1A102B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer'
+    : 'flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] transition-colors duration-300 hover:bg-[#1A102B] hover:text-[#FAF9F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A] cursor-pointer'
 
   return (
     <div
@@ -204,34 +221,38 @@ export default function HomeEntityCarousel({
         isHoveredRef.current = false
       }}
     >
-      {/* Desktop Controls: Luxury Navigation Arrows & Pause Indicator */}
-      <div className='flex items-center justify-end gap-2.5 mb-4'>
+      {/* Desktop Controls */}
+      <div className='flex items-center justify-end gap-2.5 mb-5'>
         <button
           type='button'
           onClick={() => setIsPaused((prev) => !prev)}
           aria-label={isPaused ? 'Resume carousel autoplay' : 'Pause carousel autoplay'}
-          className='sr-only focus:not-sr-only focus:px-3 focus:py-1 focus:text-xs focus:rounded-full focus:bg-violet-deep focus:text-white'
+          className='sr-only focus:not-sr-only focus:px-3 focus:py-1 focus:text-xs focus:rounded-full focus:bg-[#1A102B] focus:text-white'
         >
           {isPaused ? 'Play Autoplay' : 'Pause Autoplay'}
         </button>
 
-        <div className='hidden md:flex items-center gap-2'>
+        <div className='hidden md:flex items-center gap-2.5'>
           <button
             type='button'
             onClick={() => handleNav('left')}
             aria-label='Previous slide'
-            className='flex h-9 w-9 items-center justify-center rounded-full border border-violet/20 bg-paper/80 backdrop-blur-sm text-violet transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer'
+            className={buttonClass}
           >
-            <span aria-hidden='true' className='text-sm leading-none'>←</span>
+            <span aria-hidden='true' className='text-sm leading-none'>
+              ←
+            </span>
           </button>
 
           <button
             type='button'
             onClick={() => handleNav('right')}
             aria-label='Next slide'
-            className='flex h-9 w-9 items-center justify-center rounded-full border border-violet/20 bg-paper/80 backdrop-blur-sm text-violet transition-all duration-300 hover:border-gold hover:text-gold hover:bg-gold/10 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold cursor-pointer'
+            className={buttonClass}
           >
-            <span aria-hidden='true' className='text-sm leading-none'>→</span>
+            <span aria-hidden='true' className='text-sm leading-none'>
+              →
+            </span>
           </button>
         </div>
       </div>
@@ -240,26 +261,17 @@ export default function HomeEntityCarousel({
       <div
         ref={containerRef}
         onScroll={handleScroll}
-        className='carousel-smooth-container flex gap-4 sm:gap-5 lg:gap-6 pb-4 pt-1 px-1 -mx-1 select-none focus:outline-none'
+        className='carousel-smooth-container flex items-start gap-4 sm:gap-5 lg:gap-7 pb-2 pt-1 select-none focus:outline-none'
         tabIndex={0}
       >
-        {renderedItems.map((child, idx) => {
-          const aspectClass =
-            aspectRatio === '4/3'
-              ? 'aspect-[4/3]'
-              : aspectRatio === '1/1'
-              ? 'aspect-square'
-              : 'aspect-[4/5]'
-
-          return (
-            <div
-              key={`carousel-item-${idx}`}
-              className={`carousel-snap-item w-[clamp(280px,84vw,370px)] sm:w-[clamp(290px,43vw,360px)] lg:w-[clamp(300px,28vw,360px)] xl:w-[clamp(310px,21vw,360px)] ${aspectClass} h-auto min-h-0 shrink-0`}
-            >
-              {child}
-            </div>
-          )
-        })}
+        {renderedItems.map((child, idx) => (
+          <div
+            key={`carousel-item-${idx}`}
+            className={`carousel-snap-item ${cardWidthClass} ${aspectClass} min-h-0 shrink-0`}
+          >
+            {child}
+          </div>
+        ))}
       </div>
     </div>
   )

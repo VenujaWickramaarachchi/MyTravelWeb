@@ -1,95 +1,142 @@
+'use client'
+
+import { useState } from 'react'
+import Image from 'next/image'
 import type { Testimonial } from '@/types/testimonials'
 
 interface HomeTestimonialsProps {
-    testimonials: Testimonial[]
+  testimonials: Testimonial[]
 }
 
 export default function HomeTestimonials({
-    testimonials,
+  testimonials,
 }: HomeTestimonialsProps) {
-    if (!testimonials || testimonials.length === 0) {
-        return null
-    }
+  const [activeIndex, setActiveIndex] = useState(0)
 
-    return (
-        <section className='bg-ivory/50 py-16 sm:py-20 border-y border-line'>
-            <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-                <div className='text-center max-w-2xl mx-auto mb-10'>
-                    <p className='text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep mb-2'>
-                        Guest Reflections
-                    </p>
+  if (!testimonials || testimonials.length === 0) {
+    return null
+  }
 
-                    <h2 className='font-serif text-3xl sm:text-4xl font-normal text-ink'>
-                        What Our Travellers Say
-                    </h2>
+  const total = testimonials.length
+  const safeIndex = Math.min(activeIndex, total - 1)
+  const active = testimonials[safeIndex]
 
-                    <p className='mt-4 text-ink/65 leading-relaxed'>
-                        Hear from travellers who have experienced Sri Lanka with Viora Lanka.
-                    </p>
-                </div>
+  const handlePrev = () => {
+    setActiveIndex((prev) => (prev - 1 + total) % total)
+  }
 
-                <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'>
-                    {testimonials.slice(0, 3).map((testimonial) => (
-                        <article
-                            key={testimonial.id}
-                            className='p-7 sm:p-8 rounded-[20px] border border-line/80 bg-paper flex flex-col justify-between shadow-sm hover:shadow-md hover:border-violet/30 transition-all duration-300'
-                        >
-                            <div className='space-y-4'>
-                                {testimonial.rating !== null && (
-                                    <div
-                                        className='flex items-center gap-1 text-gold text-sm'
-                                        aria-label={`Rating: ${testimonial.rating} out of 5`}
-                                    >
-                                        {Array.from({
-                                            length: Math.min(
-                                                5,
-                                                Math.max(1, testimonial.rating || 5),
-                                            ),
-                                        }).map((_, index) => (
-                                            <svg
-                                                key={index}
-                                                className='w-4 h-4 fill-gold text-gold'
-                                                viewBox='0 0 20 20'
-                                                aria-hidden='true'
-                                            >
-                                                <path d='M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z' />
-                                            </svg>
-                                        ))}
-                                    </div>
-                                )}
+  const handleNext = () => {
+    setActiveIndex((prev) => (prev + 1) % total)
+  }
 
-                                {testimonial.testimonialText && (
-                                    <p className='font-serif text-base sm:text-lg text-ink/85 italic leading-relaxed'>
-                                        "{testimonial.testimonialText}"
-                                    </p>
-                                )}
-                            </div>
+  return (
+    <section className='bg-[#FAF9F6] py-20 lg:py-28'>
+      <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center'>
+        <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A] mb-4'>
+          Guest Reflections
+        </p>
 
-                            <div className='pt-5 mt-6 border-t border-line/70 flex items-center gap-3.5'>
-                                {testimonial.customerImage?.url && (
-                                    <img
-                                        src={testimonial.customerImage.url}
-                                        alt={testimonial.customerName}
-                                        className='w-11 h-11 rounded-full object-cover border-2 border-gold/30 shadow-xs'
-                                    />
-                                )}
+        <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight mb-10 sm:mb-12'>
+          What Our <em className='italic font-normal'>Travellers Say</em>
+        </h2>
 
-                                <div>
-                                    <h3 className='text-sm font-semibold text-ink leading-snug'>
-                                        {testimonial.customerName}
-                                    </h3>
-
-                                    {testimonial.customerCountry && (
-                                        <span className='text-xs text-ink/60 block mt-0.5 font-light'>
-                                            {testimonial.customerCountry}
-                                        </span>
-                                    )}
-                                </div>
-                            </div>
-                        </article>
-                    ))}
-                </div>
+        {/* Editorial Spotlight */}
+        <article className='space-y-8'>
+          {active.rating !== null && (
+            <div
+              className='flex items-center justify-center gap-1.5 text-[#C8A24A]'
+              aria-label={`Rating: ${active.rating} out of 5`}
+            >
+              {Array.from({
+                length: Math.min(5, Math.max(1, active.rating || 5)),
+              }).map((_, index) => (
+                <svg
+                  key={index}
+                  className='w-4 h-4 fill-[#C8A24A] text-[#C8A24A]'
+                  viewBox='0 0 20 20'
+                  aria-hidden='true'
+                >
+                  <path d='M9.049 2.927c.3-.921 1.603-.921 1.902 0l1.07 3.292a1 1 0 00.95.69h3.462c.969 0 1.371 1.24.588 1.81l-2.8 2.034a1 1 0 00-.364 1.118l1.07 3.292c.3.921-.755 1.688-1.54 1.118l-2.8-2.034a1 1 0 00-1.175 0l-2.8 2.034c-.784.57-1.838-.197-1.539-1.118l1.07-3.292a1 1 0 00-.364-1.118L2.98 8.72c-.783-.57-.38-1.81.588-1.81h3.461a1 1 0 00.951-.69l1.07-3.292z' />
+                </svg>
+              ))}
             </div>
-        </section>
-    )
+          )}
+
+          {active.testimonialText && (
+            <blockquote className='font-serif text-xl sm:text-2xl lg:text-[2rem] text-[#1A102B] font-normal italic leading-[1.45] tracking-tight'>
+              &ldquo;{active.testimonialText}&rdquo;
+            </blockquote>
+          )}
+
+          <div className='flex flex-col items-center gap-3 pt-2'>
+            {active.customerImage?.url && (
+              <div className='relative w-14 h-14 rounded-full overflow-hidden bg-[#1A102B]/5'>
+                <Image
+                  src={active.customerImage.url}
+                  alt={active.customerName}
+                  fill
+                  sizes='56px'
+                  className='object-cover'
+                />
+              </div>
+            )}
+
+            <div>
+              <p className='text-sm font-semibold uppercase tracking-[0.16em] text-[#1A102B]'>
+                {active.customerName}
+              </p>
+              {active.customerCountry && (
+                <p className='text-xs text-[#1A102B]/60 font-light mt-1'>
+                  {active.customerCountry}
+                </p>
+              )}
+            </div>
+          </div>
+        </article>
+
+        {/* Graceful Controls when more than 1 testimonial exists */}
+        {total > 1 && (
+          <div className='mt-10 flex items-center justify-center gap-5'>
+            <button
+              type='button'
+              onClick={handlePrev}
+              aria-label='Previous testimonial'
+              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] hover:bg-[#1A102B] hover:text-[#FAF9F6] transition-colors cursor-pointer'
+            >
+              <span aria-hidden='true' className='text-sm'>
+                ←
+              </span>
+            </button>
+
+            <div className='flex items-center gap-2'>
+              {testimonials.map((t, idx) => (
+                <button
+                  key={t.id}
+                  type='button'
+                  onClick={() => setActiveIndex(idx)}
+                  aria-label={`View reflection ${idx + 1}`}
+                  className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
+                    idx === safeIndex
+                      ? 'w-7 bg-[#C8A24A]'
+                      : 'w-2 bg-[#1A102B]/20 hover:bg-[#1A102B]/40'
+                  }`}
+                />
+              ))}
+            </div>
+
+            <button
+              type='button'
+              onClick={handleNext}
+              aria-label='Next testimonial'
+              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] hover:bg-[#1A102B] hover:text-[#FAF9F6] transition-colors cursor-pointer'
+            >
+              <span aria-hidden='true' className='text-sm'>
+                →
+              </span>
+            </button>
+          </div>
+        )}
+      </div>
+    </section>
+  )
 }

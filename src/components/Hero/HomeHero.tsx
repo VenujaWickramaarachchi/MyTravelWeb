@@ -517,24 +517,13 @@ export default function HomeHero({ destinations }: HomeHeroProps) {
       </div>
 
       {/* =========================================================================
-          2. DUAL ATMOSPHERIC BRAND OVERLAYS — LIGHTER, CINEMATIC PHOTOGRAPHY
+          2. SUBTLE READABILITY SCRIM — LEFT TEXT ONLY, NATURAL VIBRANT IMAGERY
           ========================================================================= */}
-      {/* Layer 1: Subtle Viora Brand Violet Atmospheric Glow */}
       <div
-        className='absolute inset-0 z-[1] pointer-events-none'
+        className='hidden lg:block absolute inset-0 z-[1] pointer-events-none'
         style={{
           background:
-            'radial-gradient(ellipse at 25% 45%, rgba(59, 15, 107, 0.16) 0%, rgba(43, 14, 69, 0.08) 55%, transparent 100%)',
-        }}
-        aria-hidden='true'
-      />
-
-      {/* Layer 2: Soft Text Readability Gradient — Lighter, Photography-First */}
-      <div
-        className='absolute inset-0 z-[1] pointer-events-none'
-        style={{
-          background:
-            'linear-gradient(to right, rgba(11, 11, 12, 0.60) 0%, rgba(11, 11, 12, 0.38) 38%, rgba(11, 11, 12, 0.06) 68%, rgba(11, 11, 12, 0.22) 100%)',
+            'linear-gradient(95deg, rgba(16, 11, 24, 0.72) 0%, rgba(16, 11, 24, 0.44) 36%, rgba(16, 11, 24, 0.08) 64%, rgba(16, 11, 24, 0.14) 100%)',
         }}
         aria-hidden='true'
       />
@@ -544,27 +533,17 @@ export default function HomeHero({ destinations }: HomeHeroProps) {
         className='block lg:hidden absolute inset-0 z-[1] pointer-events-none'
         style={{
           background:
-            'linear-gradient(to top, rgba(11, 11, 12, 0.85) 0%, rgba(11, 11, 12, 0.42) 50%, rgba(11, 11, 12, 0.18) 100%)',
+            'linear-gradient(to top, rgba(16, 11, 24, 0.84) 0%, rgba(16, 11, 24, 0.42) 48%, rgba(16, 11, 24, 0.20) 100%)',
         }}
         aria-hidden='true'
       />
 
-      {/* Top Navbar Contrast Vignette */}
-      <div
-        className='absolute inset-x-0 top-0 h-32 z-[1] pointer-events-none'
-        style={{
-          background:
-            'linear-gradient(to bottom, rgba(11, 11, 12, 0.50) 0%, transparent 100%)',
-        }}
-        aria-hidden='true'
-      />
-
-      {/* Bottom Sub-Bar Vignette */}
+      {/* Subtle Bottom Sub-Bar Scrim */}
       <div
         className='absolute inset-x-0 bottom-0 h-28 z-[1] pointer-events-none'
         style={{
           background:
-            'linear-gradient(to top, rgba(11, 11, 12, 0.65) 0%, transparent 100%)',
+            'linear-gradient(to top, rgba(16, 11, 24, 0.55) 0%, transparent 100%)',
         }}
         aria-hidden='true'
       />
@@ -635,39 +614,39 @@ export default function HomeHero({ destinations }: HomeHeroProps) {
         {/* =========================================================================
             4. SUB-BAR: ISLAND ATTRIBUTES & EDITORIAL TOUCHPOINTS
             ========================================================================= */}
-        <div className='pt-3 sm:pt-6 border-t border-white/15 grid grid-cols-2 md:grid-cols-4 gap-2.5 sm:gap-6 text-left max-w-5xl shrink-0'>
+        <div className='pt-4 sm:pt-6 grid grid-cols-2 md:grid-cols-4 gap-3 sm:gap-8 text-left max-w-5xl shrink-0'>
           <div>
-            <span className='block text-gold text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
+            <span className='block text-[#D4AF37] text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
               8 UNESCO
             </span>
-            <span className='text-[11px] sm:text-xs text-lilac font-light'>
+            <span className='text-[11px] sm:text-xs text-[#FAF9F6]/75 font-light'>
               World Heritage Sites
             </span>
           </div>
 
           <div>
-            <span className='block text-gold text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
+            <span className='block text-[#D4AF37] text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
               1,340 km
             </span>
-            <span className='text-[11px] sm:text-xs text-lilac font-light'>
+            <span className='text-[11px] sm:text-xs text-[#FAF9F6]/75 font-light'>
               Tropical Coastlines
             </span>
           </div>
 
           <div>
-            <span className='block text-gold text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
+            <span className='block text-[#D4AF37] text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
               26 Parks
             </span>
-            <span className='text-[11px] sm:text-xs text-lilac font-light'>
+            <span className='text-[11px] sm:text-xs text-[#FAF9F6]/75 font-light'>
               National Wildlife Reserves
             </span>
           </div>
 
           <div>
-            <span className='block text-gold text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
+            <span className='block text-[#D4AF37] text-sm sm:text-base lg:text-lg font-serif font-medium leading-tight'>
               100% Private
             </span>
-            <span className='text-[11px] sm:text-xs text-lilac font-light'>
+            <span className='text-[11px] sm:text-xs text-[#FAF9F6]/75 font-light'>
               Chauffeur-Guided Travel
             </span>
           </div>

@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useState, useEffect } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
 import type { SiteSettings } from '@/types/site-settings'
@@ -25,31 +25,47 @@ const navigation = [
 
 export default function Navbar({ settings }: NavbarProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
+  const [isScrolled, setIsScrolled] = useState(false)
   const pathname = usePathname()
   const isHome = pathname === '/'
-  const isTransparent = isHome && !mobileMenuOpen
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 36)
+    }
+    handleScroll()
+    window.addEventListener('scroll', handleScroll, { passive: true })
+    return () => window.removeEventListener('scroll', handleScroll)
+  }, [])
+
+  const isTransparent = isHome && !mobileMenuOpen && !isScrolled
 
   return (
     <header
-      className={`z-50 transition-colors duration-300 ${
+      className={`z-50 transition-all duration-500 ${
         isTransparent
-          ? 'absolute top-0 inset-x-0 bg-transparent border-b border-white/10 text-ivory'
-          : 'sticky top-0 bg-paper/95 backdrop-blur-md border-b border-line text-ink'
+          ? 'fixed top-0 inset-x-0 bg-gradient-to-b from-[#1A102B]/55 via-[#1A102B]/20 to-transparent text-[#FAF9F6]'
+          : isHome
+            ? 'fixed top-0 inset-x-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#1A102B] shadow-[0_8px_30px_rgba(26,16,43,0.06)]'
+            : 'sticky top-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#1A102B]'
       }`}
     >
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-        <div className='flex items-center justify-between h-16 sm:h-20'>
-          {/* Logo - shrink-0 prevents flexbox from collapsing the logo at tablet widths */}
+        <div className='flex items-center justify-between h-18 sm:h-22'>
+          {/* Logo */}
           <Link
             href='/'
-            className='shrink-0 flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-violet'
+            className='shrink-0 flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A]'
             aria-label='Viora Lanka Home'
           >
             <BrandMark logo={settings?.siteLogo} light={isTransparent} />
           </Link>
 
-          {/* Desktop Navigation (Visible on xl: 1280px+ where all 10 links fit comfortably) */}
-          <nav className='hidden xl:flex items-center space-x-1 2xl:space-x-4'>
+          {/* Desktop Navigation (xl: 1280px+) */}
+          <nav
+            aria-label='Main Navigation'
+            className='hidden xl:flex items-center gap-1 2xl:gap-3'
+          >
             {navigation.map((item) => {
               const isActive =
                 item.href === '/'
@@ -60,39 +76,45 @@ export default function Navbar({ settings }: NavbarProps) {
                 <Link
                   key={item.href}
                   href={item.href}
-                  className={`px-3 py-2 text-[14px] font-medium transition-colors duration-150 ${
+                  className={`relative px-2.5 py-2 text-[13px] tracking-[0.04em] font-medium transition-colors duration-300 ${
                     isActive
                       ? isTransparent
-                        ? 'text-gold font-semibold border-b-2 border-gold pb-1.5'
-                        : 'text-violet font-semibold border-b-2 border-gold pb-1.5'
+                        ? 'text-[#D4AF37]'
+                        : 'text-[#1A102B] font-semibold'
                       : isTransparent
-                        ? 'text-ivory/85 hover:text-ivory'
-                        : 'text-ink/80 hover:text-violet'
+                        ? 'text-[#FAF9F6]/85 hover:text-white'
+                        : 'text-[#1A102B]/70 hover:text-[#1A102B]'
                   }`}
                 >
-                  {item.label}
+                  <span>{item.label}</span>
+                  {isActive && (
+                    <span
+                      className='absolute inset-x-2.5 bottom-0.5 h-[1.5px] bg-[#C8A24A]'
+                      aria-hidden='true'
+                    />
+                  )}
                 </Link>
               )
             })}
           </nav>
 
-          {/* Actions: Search & Plan Your Trip (Visible on desktop) */}
-          <div className='hidden xl:flex items-center space-x-4 shrink-0'>
+          {/* Desktop Actions */}
+          <div className='hidden xl:flex items-center gap-4 shrink-0'>
             <Link
               href='/search'
-              className={`p-2 transition-colors ${
+              className={`p-2 transition-colors duration-300 ${
                 isTransparent
-                  ? 'text-ivory/80 hover:text-ivory'
-                  : 'text-ink/70 hover:text-violet'
+                  ? 'text-[#FAF9F6]/85 hover:text-[#D4AF37]'
+                  : 'text-[#1A102B]/70 hover:text-[#1A102B]'
               }`}
               aria-label='Search'
             >
               <svg
-                className='w-5 h-5'
+                className='w-[18px] h-[18px]'
                 fill='none'
                 viewBox='0 0 24 24'
                 stroke='currentColor'
-                strokeWidth={1.8}
+                strokeWidth={1.6}
               >
                 <path
                   strokeLinecap='round'
@@ -104,10 +126,10 @@ export default function Navbar({ settings }: NavbarProps) {
 
             <Link
               href='/contact'
-              className={`inline-flex items-center px-4 py-2 text-sm font-medium rounded transition-colors duration-150 shadow-xs ${
+              className={`inline-flex items-center px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-semibold rounded-full transition-all duration-300 ${
                 isTransparent
-                  ? 'bg-gold hover:bg-gold-deep text-ink font-semibold'
-                  : 'text-ivory bg-violet hover:bg-violet-deep border border-violet/20'
+                  ? 'bg-[#C8A24A] hover:bg-[#D4AF37] text-[#1A102B]'
+                  : 'bg-[#1A102B] hover:bg-[#2A1845] text-[#FAF9F6]'
               }`}
             >
               Plan Your Trip
@@ -115,13 +137,13 @@ export default function Navbar({ settings }: NavbarProps) {
           </div>
 
           {/* Mobile & Tablet menu actions (< 1280px) */}
-          <div className='flex items-center space-x-2 xl:hidden shrink-0'>
+          <div className='flex items-center gap-2 xl:hidden shrink-0'>
             <Link
               href='/search'
               className={`p-2 transition-colors ${
                 isTransparent
-                  ? 'text-ivory/80 hover:text-ivory'
-                  : 'text-ink/70 hover:text-violet'
+                  ? 'text-[#FAF9F6]/85 hover:text-white'
+                  : 'text-[#1A102B]/75 hover:text-[#1A102B]'
               }`}
               aria-label='Search'
             >
@@ -130,7 +152,7 @@ export default function Navbar({ settings }: NavbarProps) {
                 fill='none'
                 viewBox='0 0 24 24'
                 stroke='currentColor'
-                strokeWidth={1.8}
+                strokeWidth={1.6}
               >
                 <path
                   strokeLinecap='round'
@@ -142,11 +164,11 @@ export default function Navbar({ settings }: NavbarProps) {
 
             <button
               type='button'
-              onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-              className={`p-2 focus:outline-none ${
+              onClick={() => setMobileMenuOpen((prev) => !prev)}
+              className={`p-2 rounded-full transition-colors focus:outline-none cursor-pointer ${
                 isTransparent
-                  ? 'text-ivory hover:text-gold'
-                  : 'text-ink hover:text-violet'
+                  ? 'text-[#FAF9F6] hover:text-[#D4AF37]'
+                  : 'text-[#1A102B] hover:text-[#2A1845]'
               }`}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
@@ -157,7 +179,7 @@ export default function Navbar({ settings }: NavbarProps) {
                   fill='none'
                   viewBox='0 0 24 24'
                   stroke='currentColor'
-                  strokeWidth={2}
+                  strokeWidth={1.75}
                 >
                   <path
                     strokeLinecap='round'
@@ -171,7 +193,7 @@ export default function Navbar({ settings }: NavbarProps) {
                   fill='none'
                   viewBox='0 0 24 24'
                   stroke='currentColor'
-                  strokeWidth={2}
+                  strokeWidth={1.75}
                 >
                   <path
                     strokeLinecap='round'
@@ -187,33 +209,35 @@ export default function Navbar({ settings }: NavbarProps) {
 
       {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className='xl:hidden bg-paper border-b border-line px-4 pt-2 pb-6 space-y-1 shadow-lg'>
-          {navigation.map((item) => {
-            const isActive =
-              item.href === '/'
-                ? pathname === '/'
-                : pathname?.startsWith(item.href)
+        <div className='xl:hidden bg-[#FAF9F6] px-4 sm:px-6 pt-3 pb-8 space-y-1 shadow-[0_24px_48px_rgba(26,16,43,0.12)] max-h-[calc(100svh-4.5rem)] overflow-y-auto'>
+          <div className='grid grid-cols-1 sm:grid-cols-2 gap-1'>
+            {navigation.map((item) => {
+              const isActive =
+                item.href === '/'
+                  ? pathname === '/'
+                  : pathname?.startsWith(item.href)
 
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                onClick={() => setMobileMenuOpen(false)}
-                className={`block px-3 py-2.5 rounded text-base font-medium ${
-                  isActive
-                    ? 'bg-ivory text-violet font-semibold'
-                    : 'text-ink hover:bg-ivory'
-                }`}
-              >
-                {item.label}
-              </Link>
-            )
-          })}
-          <div className='pt-4 mt-2 border-t border-line space-y-2'>
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  onClick={() => setMobileMenuOpen(false)}
+                  className={`block px-4 py-3 rounded-lg text-[15px] font-medium transition-colors ${
+                    isActive
+                      ? 'bg-[#1A102B]/5 text-[#1A102B] font-semibold'
+                      : 'text-[#1A102B]/80 hover:bg-[#1A102B]/5 hover:text-[#1A102B]'
+                  }`}
+                >
+                  {item.label}
+                </Link>
+              )
+            })}
+          </div>
+          <div className='pt-5 mt-3'>
             <Link
               href='/contact'
               onClick={() => setMobileMenuOpen(false)}
-              className='block w-full text-center px-4 py-3 text-sm font-medium text-ivory bg-violet hover:bg-violet-deep rounded'
+              className='block w-full text-center px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#1A102B] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors'
             >
               Plan Your Trip
             </Link>
