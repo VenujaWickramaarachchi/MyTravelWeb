@@ -90,8 +90,8 @@ export default async function HomePage() {
   const validSelectedHeroItems =
     selectedHeroIds.length > 0
       ? selectedDestinations.filter((item) =>
-          Boolean(item.heroImage?.url || item.galleryImages?.[0]?.url),
-        )
+        Boolean(item.heroImage?.url || item.galleryImages?.[0]?.url),
+      )
       : []
 
   let heroDestinations: HeroItem[] = []
@@ -413,10 +413,10 @@ export default async function HomePage() {
       </section>
 
       {/* 8. Testimonials — Adaptive Single-Spotlight Layout */}
-      <HomeTestimonials testimonials={testimonials} />
+      {/* <HomeTestimonials testimonials={testimonials} /> */}
 
       {/* 9. Travel Guides & Inspiration — Normal 3-Column Grid Proportions */}
-      {featuredTravelGuides.length > 0 && (
+      {/* {featuredTravelGuides.length > 0 && (
         <section className='bg-[#FFFFFF] py-20 lg:py-28'>
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
             <div className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12'>
@@ -459,13 +459,13 @@ export default async function HomePage() {
             </div>
           </div>
         </section>
-      )}
+      )} */}
 
       {/* 10. Meet the Founder / Team — Split Editorial Section */}
-      <HomeTeam teamMembers={teamMembers} />
+      {/* <HomeTeam teamMembers={teamMembers} /> */}
 
       {/* 11. Partners & Recognition — Unified Trust Strip */}
-      <HomeRecognition partners={partners} trustAwards={trustAwards} />
+      {/* <HomeRecognition partners={partners} trustAwards={trustAwards} /> */}
 
       {/* 12. Final Global CTA — Seamless Violet Band Above Footer */}
       <HomeFinalCTA

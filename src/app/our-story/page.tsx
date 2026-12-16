@@ -96,10 +96,10 @@ export default async function OurStoryPage() {
       />
 
       {/* 5. Meet Our Team (Compact Balanced Grid on #FFFFFF) */}
-      <OurStoryTeam teamMembers={teamMembers} />
+      {/* <OurStoryTeam teamMembers={teamMembers} /> */}
 
       {/* 6. Recognised for What We Do (Borderless Trust Showcase on #FAF9F6) */}
-      <OurStoryTrustAwards trustAwards={trustAwards} />
+      {/* <OurStoryTrustAwards trustAwards={trustAwards} /> */}
 
       <div className='sr-only' aria-hidden='true'>
         <AEOContent data={ourStory} />
