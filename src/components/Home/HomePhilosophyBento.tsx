@@ -26,12 +26,12 @@ export default function HomePhilosophyBento({
             <p className='text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A24A]'>
               The Viora Philosophy
             </p>
-            <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+            <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
               The Way Through <em className='italic font-normal'>the Island</em>
             </h2>
           </div>
 
-          <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed max-w-md'>
+          <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed max-w-md'>
             We replace rigid group schedules with unhurried private travel shaped around your curiosity, season, and rhythm.
           </p>
         </div>
@@ -44,10 +44,10 @@ export default function HomePhilosophyBento({
               <span className='block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C8A24A]'>
                 01 / Rhythm &amp; Freedom
               </span>
-              <h3 className='font-serif text-2xl sm:text-3xl font-normal text-[#1A102B] leading-snug'>
+              <h3 className='font-serif text-2xl sm:text-3xl font-normal text-[#321259] leading-snug'>
                 Crafted Around <em className='italic font-normal'>Your Pace</em>
               </h3>
-              <p className='text-sm sm:text-[15px] text-[#1A102B]/70 font-light leading-relaxed'>
+              <p className='text-sm sm:text-[15px] text-[#321259]/75 font-light leading-relaxed'>
                 Lingering over morning tea in Nuwara Eliya or pausing at an ancient stone shrine at dusk—your private itinerary flexes naturally around each day.
               </p>
             </div>
@@ -55,7 +55,7 @@ export default function HomePhilosophyBento({
             <div className='pt-8'>
               <Link
                 href='/our-story'
-                className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#1A102B] hover:text-[#C8A24A] transition-colors'
+                className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#431975] hover:text-[#5A2499] transition-colors'
               >
                 <span>Discover Our Approach</span>
                 <span aria-hidden='true'>→</span>
@@ -64,7 +64,7 @@ export default function HomePhilosophyBento({
           </article>
 
           {/* Image Card 1: Private Chauffeur-Guides (7 cols) */}
-          <article className='md:col-span-7 group relative rounded-2xl overflow-hidden bg-[#1A102B] min-h-[300px] sm:min-h-[340px]'>
+          <article className='md:col-span-7 group relative rounded-2xl overflow-hidden bg-[#431975] min-h-[300px] sm:min-h-[340px]'>
             {chauffeurImage?.url && (
               <Image
                 src={chauffeurImage.url}
@@ -96,7 +96,7 @@ export default function HomePhilosophyBento({
           </article>
 
           {/* Image Card 2: Handpicked Boutique Stays (4 cols) */}
-          <article className='md:col-span-4 group relative rounded-2xl overflow-hidden bg-[#1A102B] min-h-[280px] sm:min-h-[320px]'>
+          <article className='md:col-span-4 group relative rounded-2xl overflow-hidden bg-[#431975] min-h-[280px] sm:min-h-[320px]'>
             {staysImage?.url && (
               <Image
                 src={staysImage.url}
@@ -124,8 +124,8 @@ export default function HomePhilosophyBento({
             </div>
           </article>
 
-          {/* Typographic Card 2: Rooted in Local Access (4 cols) */}
-          <article className='md:col-span-4 rounded-2xl bg-[#1A102B] text-[#FAF9F6] p-8 sm:p-9 flex flex-col justify-between min-h-[280px] sm:min-h-[320px]'>
+          {/* Typographic Card 2: Rooted in Local Access (4 cols) — True Blue Lily Violet */}
+          <article className='md:col-span-4 rounded-2xl bg-[#431975] text-[#FAF9F6] p-8 sm:p-9 flex flex-col justify-between min-h-[280px] sm:min-h-[320px]'>
             <div className='space-y-4'>
               <span className='block text-[11px] uppercase tracking-[0.2em] font-semibold text-[#D4AF37]'>
                 02 / Authentic Depth
@@ -133,7 +133,7 @@ export default function HomePhilosophyBento({
               <h3 className='font-serif text-2xl sm:text-3xl font-normal text-white leading-snug'>
                 Rooted in <em className='italic font-normal'>Local Access</em>
               </h3>
-              <p className='text-sm text-[#FAF9F6]/75 font-light leading-relaxed'>
+              <p className='text-sm text-[#FAF9F6]/80 font-light leading-relaxed'>
                 Born on the island, we open doors to private tea bungalows, naturalist-led dawn safaris, and quiet coastal coves rarely found in guidebooks.
               </p>
             </div>
@@ -150,7 +150,7 @@ export default function HomePhilosophyBento({
           </article>
 
           {/* Image Card 3: Seamless Island Concierge (4 cols) */}
-          <article className='md:col-span-4 group relative rounded-2xl overflow-hidden bg-[#1A102B] min-h-[280px] sm:min-h-[320px]'>
+          <article className='md:col-span-4 group relative rounded-2xl overflow-hidden bg-[#431975] min-h-[280px] sm:min-h-[320px]'>
             {conciergeImage?.url && (
               <Image
                 src={conciergeImage.url}
@@ -182,4 +182,3 @@ export default function HomePhilosophyBento({
     </section>
   )
 }
-

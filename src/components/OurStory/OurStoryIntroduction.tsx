@@ -1,20 +1,37 @@
+import CulturalWatermark from '@/components/Shared/CulturalWatermark'
+
 interface OurStoryIntroductionProps {
   content: string
+}
+
+function formatManifestoQuote(raw: string): string {
+  const cleaned = raw.trim()
+  if (!cleaned) return ''
+  return cleaned.charAt(0).toUpperCase() + cleaned.slice(1)
 }
 
 export default function OurStoryIntroduction({
   content,
 }: OurStoryIntroductionProps) {
-  if (!content) return null
+  const quoteText = formatManifestoQuote(content || '')
+  if (!quoteText) return null
 
   return (
-    <section className="py-16 md:py-20 bg-ivory border-b border-ink/8">
-      <div className="max-w-4xl mx-auto px-6 text-center">
-        <span className="text-4xl text-gold font-serif select-none block mb-4">“</span>
-        <blockquote className="text-xl sm:text-2xl md:text-3xl font-serif text-violet-deep leading-relaxed font-normal">
-          {content}
+    <section className='relative overflow-hidden bg-[#FAF9F6] py-20 lg:py-28'>
+      <CulturalWatermark
+        src='/watermarks/kandyan-dancer.png'
+        variant='light'
+        className='-right-12 bottom-0 w-72 lg:w-96 hidden md:block !opacity-[0.05]'
+      />
+
+      <div className='relative z-10 max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 text-center space-y-6'>
+        <p className='text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A24A]'>
+          The Way Through the Island
+        </p>
+
+        <blockquote className='font-serif text-xl sm:text-2xl md:text-3xl font-normal text-[#321259] leading-[1.5] tracking-tight'>
+          &ldquo;{quoteText}&rdquo;
         </blockquote>
-        <div className="w-12 h-0.5 bg-gold/50 mx-auto mt-8" />
       </div>
     </section>
   )

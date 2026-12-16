@@ -28,7 +28,7 @@ export function HomeDestinationCard({
     <article className='h-full'>
       <Link
         href={`/destinations/${destination.slug}`}
-        className='group relative block w-full aspect-[3/4] overflow-hidden rounded-2xl bg-[#1A102B] focus-visible:outline-2 focus-visible:outline-[#C8A24A]'
+        className='group relative block w-full aspect-[3/4] overflow-hidden rounded-2xl bg-[#431975] focus-visible:outline-2 focus-visible:outline-[#C8A24A]'
       >
         {imageUrl ? (
           <Image
@@ -40,12 +40,12 @@ export function HomeDestinationCard({
             className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
           />
         ) : (
-          <div className='absolute inset-0 bg-[#2A1845] flex items-center justify-center text-[#FAF9F6]/50 font-serif'>
+          <div className='absolute inset-0 bg-gradient-to-br from-[#431975] to-[#260D45] flex items-center justify-center p-6 text-center text-[#FAF9F6]/80 font-serif'>
             {destination.title}
           </div>
         )}
 
-        {/* Subtle natural dark gradient only at the bottom edge — no heavy violet wash */}
+        {/* Subtle natural dark gradient only at the bottom edge */}
         <div
           className='absolute inset-x-0 bottom-0 h-[42%] pointer-events-none'
           style={{
@@ -99,7 +99,7 @@ export function HomeTourCard({ tour }: { tour: Tour }) {
         href={`/tours/${tour.slug}`}
         className='group flex flex-col h-full text-left focus-visible:outline-2 focus-visible:outline-[#C8A24A]'
       >
-        <div className='relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-[#1A102B]/5 mb-5'>
+        <div className='relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-[#431975]/10 mb-5'>
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -110,7 +110,7 @@ export function HomeTourCard({ tour }: { tour: Tour }) {
               className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             />
           ) : (
-            <div className='absolute inset-0 bg-[#1A102B]/10 flex items-center justify-center text-[#1A102B]/50 font-serif'>
+            <div className='absolute inset-0 bg-gradient-to-br from-[#431975] to-[#260D45] flex items-center justify-center p-6 text-center text-[#FAF9F6]/85 font-serif'>
               {tour.title}
             </div>
           )}
@@ -121,28 +121,28 @@ export function HomeTourCard({ tour }: { tour: Tour }) {
             <span>{durationLabel}</span>
             {priceLabel && (
               <>
-                <span className='text-[#1A102B]/30' aria-hidden='true'>
+                <span className='text-[#321259]/30' aria-hidden='true'>
                   •
                 </span>
-                <span className='text-[#1A102B]/65 font-medium'>
+                <span className='text-[#321259]/65 font-medium'>
                   {priceLabel}
                 </span>
               </>
             )}
           </div>
 
-          <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#1A102B] leading-snug line-clamp-2 group-hover:text-[#2A1845] transition-colors'>
+          <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#321259] leading-snug line-clamp-2 group-hover:text-[#5A2499] transition-colors'>
             {tour.title}
           </h3>
 
           {cleanSummary && (
-            <p className='text-sm text-[#1A102B]/70 font-light leading-relaxed line-clamp-2'>
+            <p className='text-sm text-[#321259]/75 font-light leading-relaxed line-clamp-2'>
               {cleanSummary}
             </p>
           )}
 
           <div className='pt-2 mt-auto'>
-            <span className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#1A102B] group-hover:text-[#C8A24A] transition-colors'>
+            <span className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#431975] group-hover:text-[#C8A24A] transition-colors'>
               <span>Explore Tour</span>
               <span
                 aria-hidden='true'
@@ -159,7 +159,7 @@ export function HomeTourCard({ tour }: { tour: Tour }) {
 }
 
 /* ============================================================================
-   3. EXPERIENCES — Dark Violet Band Cards (clean imagery + crisp alabaster text)
+   3. EXPERIENCES — Blue Lily Violet Band Cards (clean imagery + alabaster text)
    ============================================================================ */
 export function HomeExperienceCard({
   experience,
@@ -180,7 +180,7 @@ export function HomeExperienceCard({
         href={`/experiences/${experience.slug}`}
         className='group flex flex-col h-full text-left focus-visible:outline-2 focus-visible:outline-[#D4AF37]'
       >
-        <div className='relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-[#2A1845] mb-5'>
+        <div className='relative w-full aspect-[4/3] overflow-hidden rounded-2xl bg-[#321259] mb-5'>
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -191,7 +191,7 @@ export function HomeExperienceCard({
               className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             />
           ) : (
-            <div className='absolute inset-0 bg-[#2A1845] flex items-center justify-center text-[#FAF9F6]/50 font-serif'>
+            <div className='absolute inset-0 bg-gradient-to-br from-[#5A2499] to-[#260D45] flex items-center justify-center p-6 text-center text-[#FAF9F6]/85 font-serif'>
               {experience.title}
             </div>
           )}
@@ -209,7 +209,7 @@ export function HomeExperienceCard({
           </h3>
 
           {cleanSummary && (
-            <p className='text-sm text-[#FAF9F6]/70 font-light leading-relaxed line-clamp-2'>
+            <p className='text-sm text-[#FAF9F6]/75 font-light leading-relaxed line-clamp-2'>
               {cleanSummary}
             </p>
           )}
@@ -244,7 +244,7 @@ export function HomeItineraryCard({ itinerary }: { itinerary: Itinerary }) {
         href={`/itineraries/${itinerary.slug}`}
         className='group flex flex-col h-full text-left focus-visible:outline-2 focus-visible:outline-[#C8A24A]'
       >
-        <div className='relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#1A102B]/5 mb-5'>
+        <div className='relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#431975]/10 mb-5'>
           {imageUrl ? (
             <Image
               src={imageUrl}
@@ -255,13 +255,13 @@ export function HomeItineraryCard({ itinerary }: { itinerary: Itinerary }) {
               className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             />
           ) : (
-            <div className='absolute inset-0 bg-[#1A102B]/10 flex items-center justify-center text-[#1A102B]/50 font-serif'>
+            <div className='absolute inset-0 bg-gradient-to-br from-[#431975] to-[#260D45] flex items-center justify-center p-6 text-center text-[#FAF9F6]/85 font-serif'>
               {itinerary.title}
             </div>
           )}
 
           {/* Crisp Badge */}
-          <div className='absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-[#FAF9F6]/92 backdrop-blur-sm text-[10px] uppercase tracking-[0.18em] font-semibold text-[#1A102B]'>
+          <div className='absolute top-4 left-4 z-10 px-3.5 py-1.5 rounded-full bg-[#FAF9F6]/92 backdrop-blur-sm text-[10px] uppercase tracking-[0.18em] font-semibold text-[#321259]'>
             {badgeText}
           </div>
         </div>
@@ -271,12 +271,12 @@ export function HomeItineraryCard({ itinerary }: { itinerary: Itinerary }) {
             {routeLabel}
           </span>
 
-          <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#1A102B] leading-snug line-clamp-2 group-hover:text-[#2A1845] transition-colors'>
+          <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#321259] leading-snug line-clamp-2 group-hover:text-[#5A2499] transition-colors'>
             {itinerary.title}
           </h3>
 
           {cleanSummary && (
-            <p className='text-sm text-[#1A102B]/70 font-light leading-relaxed line-clamp-2'>
+            <p className='text-sm text-[#321259]/75 font-light leading-relaxed line-clamp-2'>
               {cleanSummary}
             </p>
           )}
@@ -287,7 +287,7 @@ export function HomeItineraryCard({ itinerary }: { itinerary: Itinerary }) {
 }
 
 /* ============================================================================
-   5. TRAVEL GUIDES — 2-Column Wide Editorial Spread (16/10, zero borders)
+   5. TRAVEL GUIDES — Standard Compact Card (aspect-[16/10], royal gradient fallback)
    ============================================================================ */
 export function HomeGuideCard({ guide }: { guide: TravelGuide }) {
   const imageUrl =
@@ -304,40 +304,45 @@ export function HomeGuideCard({ guide }: { guide: TravelGuide }) {
         href={`/travel-guides/${guide.slug}`}
         className='group flex flex-col h-full text-left focus-visible:outline-2 focus-visible:outline-[#C8A24A]'
       >
-        <div className='relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#1A102B]/5 mb-6'>
+        <div className='relative w-full aspect-[16/10] overflow-hidden rounded-2xl bg-[#431975]/10 mb-4'>
           {imageUrl ? (
             <Image
               src={imageUrl}
               alt={guide.heroImage?.alt || guide.title}
               fill
-              sizes='(max-width: 768px) 100vw, 50vw'
+              sizes='(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw'
               quality={90}
               className='object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105'
             />
           ) : (
-            <div className='absolute inset-0 bg-[#1A102B]/10 flex items-center justify-center text-[#1A102B]/50 font-serif'>
-              {guide.title}
+            <div className='absolute inset-0 bg-gradient-to-br from-[#431975] to-[#260D45] flex flex-col justify-between p-6 text-[#FAF9F6]'>
+              <span className='text-[10px] uppercase tracking-[0.22em] font-semibold text-[#D4AF37]'>
+                Viora Island Journal
+              </span>
+              <span className='font-serif text-xl leading-snug text-white line-clamp-2'>
+                {guide.title}
+              </span>
             </div>
           )}
         </div>
 
-        <div className='flex flex-col flex-1 space-y-2.5'>
-          <span className='text-[11px] uppercase tracking-[0.2em] font-semibold text-[#C8A24A]'>
+        <div className='flex flex-col flex-1 space-y-2'>
+          <span className='text-[11px] uppercase tracking-[0.18em] font-semibold text-[#C8A24A]'>
             {guide.authorExpert ? `By ${guide.authorExpert}` : 'Island Journal'}
           </span>
 
-          <h3 className='font-serif text-2xl sm:text-3xl font-normal text-[#1A102B] leading-snug group-hover:text-[#2A1845] transition-colors'>
+          <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#321259] leading-snug line-clamp-2 group-hover:text-[#5A2499] transition-colors'>
             {guide.title}
           </h3>
 
           {cleanSummary && (
-            <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed line-clamp-2 max-w-xl'>
+            <p className='text-sm text-[#321259]/75 font-light leading-relaxed line-clamp-2'>
               {cleanSummary}
             </p>
           )}
 
-          <div className='pt-2 mt-auto'>
-            <span className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#1A102B] group-hover:text-[#C8A24A] transition-colors'>
+          <div className='pt-1.5 mt-auto'>
+            <span className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#431975] group-hover:text-[#C8A24A] transition-colors'>
               <span>Read Guide</span>
               <span
                 aria-hidden='true'
@@ -352,4 +357,3 @@ export function HomeGuideCard({ guide }: { guide: TravelGuide }) {
     </article>
   )
 }
-

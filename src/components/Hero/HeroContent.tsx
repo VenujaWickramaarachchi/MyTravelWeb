@@ -66,7 +66,7 @@ export default function HeroContent({
       >
         <Link
           href={ctaHref}
-          className='inline-flex items-center justify-center gap-3 px-7 py-3.5 min-h-[48px] rounded-full bg-[#C8A24A] hover:bg-[#D4AF37] text-[#1A102B] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300'
+          className='inline-flex items-center justify-center gap-3 px-7 py-3.5 min-h-[48px] rounded-full bg-[#C8A24A] hover:bg-[#D4AF37] text-[#321259] text-xs sm:text-sm font-semibold uppercase tracking-[0.14em] transition-all duration-300'
         >
           <span>Explore Destination</span>
           <span aria-hidden='true' className='text-base leading-none'>

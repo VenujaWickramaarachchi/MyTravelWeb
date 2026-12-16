@@ -44,10 +44,10 @@ export default function Navbar({ settings }: NavbarProps) {
     <header
       className={`z-50 transition-all duration-500 ${
         isTransparent
-          ? 'fixed top-0 inset-x-0 bg-gradient-to-b from-[#1A102B]/55 via-[#1A102B]/20 to-transparent text-[#FAF9F6]'
+          ? 'fixed top-0 inset-x-0 bg-gradient-to-b from-[#321259]/55 via-[#321259]/20 to-transparent text-[#FAF9F6]'
           : isHome
-            ? 'fixed top-0 inset-x-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#1A102B] shadow-[0_8px_30px_rgba(26,16,43,0.06)]'
-            : 'sticky top-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#1A102B]'
+            ? 'fixed top-0 inset-x-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#321259] shadow-[0_8px_30px_rgba(67,25,117,0.08)]'
+            : 'sticky top-0 bg-[#FAF9F6]/95 backdrop-blur-md text-[#321259]'
       }`}
     >
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
@@ -80,10 +80,10 @@ export default function Navbar({ settings }: NavbarProps) {
                     isActive
                       ? isTransparent
                         ? 'text-[#D4AF37]'
-                        : 'text-[#1A102B] font-semibold'
+                        : 'text-[#431975] font-semibold'
                       : isTransparent
                         ? 'text-[#FAF9F6]/85 hover:text-white'
-                        : 'text-[#1A102B]/70 hover:text-[#1A102B]'
+                        : 'text-[#321259]/75 hover:text-[#5A2499]'
                   }`}
                 >
                   <span>{item.label}</span>
@@ -105,7 +105,7 @@ export default function Navbar({ settings }: NavbarProps) {
               className={`p-2 transition-colors duration-300 ${
                 isTransparent
                   ? 'text-[#FAF9F6]/85 hover:text-[#D4AF37]'
-                  : 'text-[#1A102B]/70 hover:text-[#1A102B]'
+                  : 'text-[#321259]/75 hover:text-[#5A2499]'
               }`}
               aria-label='Search'
             >
@@ -128,8 +128,8 @@ export default function Navbar({ settings }: NavbarProps) {
               href='/contact'
               className={`inline-flex items-center px-5 py-2.5 text-xs tracking-[0.14em] uppercase font-semibold rounded-full transition-all duration-300 ${
                 isTransparent
-                  ? 'bg-[#C8A24A] hover:bg-[#D4AF37] text-[#1A102B]'
-                  : 'bg-[#1A102B] hover:bg-[#2A1845] text-[#FAF9F6]'
+                  ? 'bg-[#C8A24A] hover:bg-[#D4AF37] text-[#321259]'
+                  : 'bg-[#431975] hover:bg-[#5A2499] text-[#FAF9F6]'
               }`}
             >
               Plan Your Trip
@@ -143,7 +143,7 @@ export default function Navbar({ settings }: NavbarProps) {
               className={`p-2 transition-colors ${
                 isTransparent
                   ? 'text-[#FAF9F6]/85 hover:text-white'
-                  : 'text-[#1A102B]/75 hover:text-[#1A102B]'
+                  : 'text-[#321259]/75 hover:text-[#5A2499]'
               }`}
               aria-label='Search'
             >
@@ -168,7 +168,7 @@ export default function Navbar({ settings }: NavbarProps) {
               className={`p-2 rounded-full transition-colors focus:outline-none cursor-pointer ${
                 isTransparent
                   ? 'text-[#FAF9F6] hover:text-[#D4AF37]'
-                  : 'text-[#1A102B] hover:text-[#2A1845]'
+                  : 'text-[#321259] hover:text-[#5A2499]'
               }`}
               aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
               aria-expanded={mobileMenuOpen}
@@ -209,7 +209,7 @@ export default function Navbar({ settings }: NavbarProps) {
 
       {/* Mobile & Tablet Drawer */}
       {mobileMenuOpen && (
-        <div className='xl:hidden bg-[#FAF9F6] px-4 sm:px-6 pt-3 pb-8 space-y-1 shadow-[0_24px_48px_rgba(26,16,43,0.12)] max-h-[calc(100svh-4.5rem)] overflow-y-auto'>
+        <div className='xl:hidden bg-[#FAF9F6] px-4 sm:px-6 pt-3 pb-8 space-y-1 shadow-[0_24px_48px_rgba(50,18,89,0.12)] max-h-[calc(100svh-4.5rem)] overflow-y-auto'>
           <div className='grid grid-cols-1 sm:grid-cols-2 gap-1'>
             {navigation.map((item) => {
               const isActive =
@@ -224,8 +224,8 @@ export default function Navbar({ settings }: NavbarProps) {
                   onClick={() => setMobileMenuOpen(false)}
                   className={`block px-4 py-3 rounded-lg text-[15px] font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#1A102B]/5 text-[#1A102B] font-semibold'
-                      : 'text-[#1A102B]/80 hover:bg-[#1A102B]/5 hover:text-[#1A102B]'
+                      ? 'bg-[#431975]/8 text-[#431975] font-semibold'
+                      : 'text-[#321259]/80 hover:bg-[#431975]/6 hover:text-[#431975]'
                   }`}
                 >
                   {item.label}
@@ -237,7 +237,7 @@ export default function Navbar({ settings }: NavbarProps) {
             <Link
               href='/contact'
               onClick={() => setMobileMenuOpen(false)}
-              className='block w-full text-center px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#1A102B] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors'
+              className='block w-full text-center px-6 py-3.5 text-xs uppercase tracking-[0.16em] font-semibold text-[#321259] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors'
             >
               Plan Your Trip
             </Link>

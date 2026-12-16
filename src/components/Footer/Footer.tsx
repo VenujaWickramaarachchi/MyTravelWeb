@@ -10,7 +10,7 @@ export default function Footer({ settings }: FooterProps) {
   const currentYear = new Date().getFullYear()
 
   return (
-    <footer className='bg-[#1A102B] text-[#FAF9F6]'>
+    <footer className='bg-[#321259] text-[#FAF9F6]'>
       {/* Subtle tonal top band transition without harsh border */}
       <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-20 pb-14'>
         <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-12 lg:gap-10'>
@@ -142,7 +142,7 @@ export default function Footer({ settings }: FooterProps) {
               </p>
               <Link
                 href='/contact'
-                className='inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-[#1A102B] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors duration-300'
+                className='inline-flex items-center gap-2.5 px-6 py-3 text-xs uppercase tracking-[0.14em] font-semibold text-[#321259] bg-[#C8A24A] hover:bg-[#D4AF37] rounded-full transition-colors duration-300'
               >
                 <span>Plan Your Trip</span>
                 <span aria-hidden='true'>→</span>
@@ -182,7 +182,7 @@ export default function Footer({ settings }: FooterProps) {
         </div>
 
         {/* Bottom Bar */}
-        <div className='mt-16 pt-8 bg-[#1A102B] flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#FAF9F6]/55 gap-4'>
+        <div className='mt-16 pt-8 bg-[#321259] flex flex-col sm:flex-row items-start sm:items-center justify-between text-xs text-[#FAF9F6]/55 gap-4'>
           <p className='font-light'>
             {settings?.copyrightText ||
               `© ${currentYear} Viora Lanka. All rights reserved.`}

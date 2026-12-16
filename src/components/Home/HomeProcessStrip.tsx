@@ -1,3 +1,5 @@
+import CulturalWatermark from '@/components/Shared/CulturalWatermark'
+
 const PROCESS_STEPS = [
   {
     number: '01',
@@ -27,13 +29,19 @@ const PROCESS_STEPS = [
 
 export default function HomeProcessStrip() {
   return (
-    <section className='bg-[#FFFFFF] py-20 lg:py-28'>
-      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+    <section className='relative overflow-hidden bg-[#FFFFFF] py-20 lg:py-28'>
+      <CulturalWatermark
+        src='/watermarks/kandyan-dancer.png'
+        variant='light'
+        className='-right-12 bottom-0 w-72 lg:w-96 hidden md:block'
+      />
+
+      <div className='relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
         <div className='max-w-2xl mb-14 lg:mb-16 space-y-3'>
           <p className='text-xs uppercase tracking-[0.2em] font-semibold text-[#C8A24A]'>
             Bespoke Journey Planning
           </p>
-          <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+          <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
             How Your Journey <em className='italic font-normal'>Takes Shape</em>
           </h2>
         </div>
@@ -41,13 +49,13 @@ export default function HomeProcessStrip() {
         <div className='grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 lg:gap-12'>
           {PROCESS_STEPS.map((step) => (
             <div key={step.number} className='space-y-4'>
-              <span className='block font-serif text-4xl sm:text-5xl font-light text-[#1A102B]/20 leading-none tracking-tight'>
+              <span className='block font-serif text-4xl sm:text-5xl font-light text-[#431975]/25 leading-none tracking-tight'>
                 {step.number}
               </span>
-              <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#1A102B]'>
+              <h3 className='font-serif text-xl sm:text-2xl font-normal text-[#321259]'>
                 {step.title}
               </h3>
-              <p className='text-sm sm:text-[15px] text-[#1A102B]/70 font-light leading-relaxed line-clamp-3'>
+              <p className='text-sm sm:text-[15px] text-[#321259]/75 font-light leading-relaxed line-clamp-3'>
                 {step.description}
               </p>
             </div>
@@ -57,4 +65,3 @@ export default function HomeProcessStrip() {
     </section>
   )
 }
-

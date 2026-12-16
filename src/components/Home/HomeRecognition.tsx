@@ -25,7 +25,7 @@ export default function HomeRecognition({
           <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
             Partners &amp; Recognition
           </p>
-          <h2 className='font-serif text-2xl sm:text-3xl font-normal text-[#1A102B]'>
+          <h2 className='font-serif text-2xl sm:text-3xl font-normal text-[#321259]'>
             Trusted Across <em className='italic font-normal'>Sri Lanka</em>
           </h2>
         </div>
@@ -45,7 +45,7 @@ export default function HomeRecognition({
                   className='max-w-[150px] max-h-14 w-auto h-auto object-contain'
                 />
               ) : (
-                <span className='font-serif text-base text-[#1A102B]/75'>
+                <span className='font-serif text-base text-[#321259]/75'>
                   {partner.partnerName}
                 </span>
               )}
@@ -66,12 +66,12 @@ export default function HomeRecognition({
                   className='max-w-[140px] max-h-14 w-auto h-auto object-contain'
                 />
               ) : (
-                <span className='font-serif text-base text-[#1A102B]/80'>
+                <span className='font-serif text-base text-[#321259]/80'>
                   {award.name || award.title}
                 </span>
               )}
               {award.issuingOrganization && (
-                <span className='text-[10px] uppercase tracking-[0.16em] text-[#1A102B]/55'>
+                <span className='text-[10px] uppercase tracking-[0.16em] text-[#321259]/60'>
                   {award.issuingOrganization}
                 </span>
               )}

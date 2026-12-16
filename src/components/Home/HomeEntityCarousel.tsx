@@ -188,8 +188,8 @@ export default function HomeEntityCarousel({
               : 'h-auto'
 
   const buttonClass = dark
-    ? 'flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FAF9F6] transition-colors duration-300 hover:bg-[#C8A24A] hover:text-[#1A102B] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer'
-    : 'flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] transition-colors duration-300 hover:bg-[#1A102B] hover:text-[#FAF9F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A] cursor-pointer'
+    ? 'flex h-10 w-10 items-center justify-center rounded-full bg-white/10 text-[#FAF9F6] transition-colors duration-300 hover:bg-[#C8A24A] hover:text-[#321259] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#D4AF37] cursor-pointer'
+    : 'flex h-10 w-10 items-center justify-center rounded-full bg-[#431975]/8 text-[#431975] transition-colors duration-300 hover:bg-[#5A2499] hover:text-[#FAF9F6] focus:outline-none focus-visible:ring-2 focus-visible:ring-[#C8A24A] cursor-pointer'
 
   return (
     <div
@@ -227,7 +227,7 @@ export default function HomeEntityCarousel({
           type='button'
           onClick={() => setIsPaused((prev) => !prev)}
           aria-label={isPaused ? 'Resume carousel autoplay' : 'Pause carousel autoplay'}
-          className='sr-only focus:not-sr-only focus:px-3 focus:py-1 focus:text-xs focus:rounded-full focus:bg-[#1A102B] focus:text-white'
+          className='sr-only focus:not-sr-only focus:px-3 focus:py-1 focus:text-xs focus:rounded-full focus:bg-[#431975] focus:text-white'
         >
           {isPaused ? 'Play Autoplay' : 'Pause Autoplay'}
         </button>

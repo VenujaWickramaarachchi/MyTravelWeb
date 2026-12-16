@@ -168,7 +168,7 @@ export default async function HomePage() {
   }
 
   return (
-    <main className='bg-[#FAF9F6] text-[#1A102B]'>
+    <main className='bg-[#FAF9F6] text-[#321259]'>
       {/* 1. Full-Bleed Hero Section */}
       <HomeHero destinations={heroDestinations} />
 
@@ -183,18 +183,18 @@ export default async function HomePage() {
               <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
                 Curated Island Regions
               </p>
-              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
                 Sri Lanka&apos;s Defining{' '}
                 <em className='italic font-normal'>Destinations</em>
               </h2>
-              <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed'>
+              <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed'>
                 From sun-drenched southern coves and sacred ancient ruins to emerald tea estates in the central hills.
               </p>
             </div>
 
             <Link
               href='/destinations'
-              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#1A102B] hover:text-[#C8A24A] uppercase tracking-[0.18em] transition-colors shrink-0'
+              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#431975] hover:text-[#5A2499] uppercase tracking-[0.18em] transition-colors shrink-0'
             >
               <span>All Destinations</span>
               <span aria-hidden='true'>→</span>
@@ -227,7 +227,7 @@ export default async function HomePage() {
           <div className='mt-10 text-center md:hidden'>
             <Link
               href='/destinations'
-              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A102B] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold'
+              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#431975] hover:bg-[#5A2499] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold transition-colors'
             >
               <span>View All Destinations</span>
               <span aria-hidden='true'>→</span>
@@ -244,18 +244,18 @@ export default async function HomePage() {
               <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
                 Thoughtfully Designed Routes
               </p>
-              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
                 Journeys That Stay{' '}
                 <em className='italic font-normal'>With You</em>
               </h2>
-              <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed'>
+              <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed'>
                 Private, chauffeur-guided holidays balanced with authentic culture, boutique stays, and wildlife safaris.
               </p>
             </div>
 
             <Link
               href='/tours'
-              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#1A102B] hover:text-[#C8A24A] uppercase tracking-[0.18em] transition-colors shrink-0'
+              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#431975] hover:text-[#5A2499] uppercase tracking-[0.18em] transition-colors shrink-0'
             >
               <span>View All Tours</span>
               <span aria-hidden='true'>→</span>
@@ -282,7 +282,7 @@ export default async function HomePage() {
           <div className='mt-10 text-center md:hidden'>
             <Link
               href='/tours'
-              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A102B] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold'
+              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#431975] hover:bg-[#5A2499] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold transition-colors'
             >
               <span>View All Tours</span>
               <span aria-hidden='true'>→</span>
@@ -294,8 +294,8 @@ export default async function HomePage() {
       {/* 5. Why Viora Lanka / How It Works — Numbered Typographic Strip */}
       <HomeProcessStrip />
 
-      {/* 6. Experiences Carousel — Full-Bleed Deep Blue Lily Violet Band */}
-      <section className='bg-[#1A102B] text-[#FAF9F6] py-20 lg:py-28'>
+      {/* 6. Experiences Carousel — Full-Bleed Blue Lily Violet Band */}
+      <section className='bg-[#431975] text-[#FAF9F6] py-20 lg:py-28'>
         <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
           <div className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12'>
             <div className='max-w-2xl space-y-3'>
@@ -347,7 +347,7 @@ export default async function HomePage() {
           <div className='mt-10 text-center md:hidden'>
             <Link
               href='/experiences'
-              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C8A24A] text-[#1A102B] text-xs uppercase tracking-[0.16em] font-semibold'
+              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#C8A24A] hover:bg-[#D4AF37] text-[#321259] text-xs uppercase tracking-[0.16em] font-semibold transition-colors'
             >
               <span>Explore Experiences</span>
               <span aria-hidden='true'>→</span>
@@ -364,18 +364,18 @@ export default async function HomePage() {
               <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
                 Plan Your Journey
               </p>
-              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+              <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
                 Curated{' '}
                 <em className='italic font-normal'>Travel Itineraries</em>
               </h2>
-              <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed'>
+              <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed'>
                 Ready-to-book and customizable travel itineraries designed around Sri Lanka&apos;s most inspiring routes.
               </p>
             </div>
 
             <Link
               href='/itineraries'
-              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#1A102B] hover:text-[#C8A24A] uppercase tracking-[0.18em] transition-colors shrink-0'
+              className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#431975] hover:text-[#5A2499] uppercase tracking-[0.18em] transition-colors shrink-0'
             >
               <span>All Itineraries</span>
               <span aria-hidden='true'>→</span>
@@ -403,7 +403,7 @@ export default async function HomePage() {
           <div className='mt-10 text-center md:hidden'>
             <Link
               href='/itineraries'
-              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A102B] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold'
+              className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#431975] hover:bg-[#5A2499] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold transition-colors'
             >
               <span>Explore Itineraries</span>
               <span aria-hidden='true'>→</span>
@@ -415,34 +415,34 @@ export default async function HomePage() {
       {/* 8. Testimonials — Adaptive Single-Spotlight Layout */}
       <HomeTestimonials testimonials={testimonials} />
 
-      {/* 9. Travel Guides & Inspiration — Balanced 2-Column Editorial Spread */}
+      {/* 9. Travel Guides & Inspiration — Normal 3-Column Grid Proportions */}
       {featuredTravelGuides.length > 0 && (
         <section className='bg-[#FFFFFF] py-20 lg:py-28'>
           <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
-            <div className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 lg:mb-14'>
+            <div className='flex flex-col md:flex-row md:items-end justify-between gap-6 mb-10 lg:mb-12'>
               <div className='max-w-2xl space-y-3'>
                 <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
                   Expert Island Insights
                 </p>
-                <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight'>
+                <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
                   Travel Guides &amp;{' '}
                   <em className='italic font-normal'>Inspiration</em>
                 </h2>
-                <p className='text-sm sm:text-base text-[#1A102B]/70 font-light leading-relaxed'>
+                <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed'>
                   Practical timing advice, regional secrets, and inspiring dispatches from our Sri Lankan specialists.
                 </p>
               </div>
 
               <Link
                 href='/travel-guides'
-                className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#1A102B] hover:text-[#C8A24A] uppercase tracking-[0.18em] transition-colors shrink-0'
+                className='hidden md:inline-flex items-center gap-2 text-xs font-semibold text-[#431975] hover:text-[#5A2499] uppercase tracking-[0.18em] transition-colors shrink-0'
               >
                 <span>Read All Guides</span>
                 <span aria-hidden='true'>→</span>
               </Link>
             </div>
 
-            <div className='grid grid-cols-1 md:grid-cols-2 gap-10 lg:gap-12'>
+            <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6'>
               {featuredTravelGuides.map((guide) => (
                 <HomeGuideCard key={guide.id} guide={guide} />
               ))}
@@ -451,7 +451,7 @@ export default async function HomePage() {
             <div className='mt-10 text-center md:hidden'>
               <Link
                 href='/travel-guides'
-                className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#1A102B] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold'
+                className='inline-flex items-center gap-2 px-7 py-3 rounded-full bg-[#431975] hover:bg-[#5A2499] text-[#FAF9F6] text-xs uppercase tracking-[0.16em] font-semibold transition-colors'
               >
                 <span>Read Travel Guides</span>
                 <span aria-hidden='true'>→</span>

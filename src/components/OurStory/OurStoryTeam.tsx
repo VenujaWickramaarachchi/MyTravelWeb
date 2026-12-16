@@ -1,75 +1,81 @@
+import Image from 'next/image'
 import type { TeamMember } from '@/types/team-member'
 
 interface OurStoryTeamProps {
-    teamMembers: TeamMember[]
+  teamMembers: TeamMember[]
 }
 
-export default function OurStoryTeam({
-    teamMembers,
-}: OurStoryTeamProps) {
-    if (!teamMembers || teamMembers.length === 0) {
-        return null
-    }
+export default function OurStoryTeam({ teamMembers }: OurStoryTeamProps) {
+  if (!teamMembers || teamMembers.length === 0) {
+    return null
+  }
 
-    return (
-        <section className='py-20 sm:py-24 border-t border-line'>
-            <div className='max-w-7xl mx-auto px-6'>
-                <div className='max-w-2xl mx-auto text-center mb-12'>
-                    <p className='text-xs font-semibold uppercase tracking-[0.22em] text-gold-deep mb-3'>
-                        The People Behind Viora Lanka
-                    </p>
+  const isSingleMember = teamMembers.length === 1
 
-                    <h2 className='font-serif text-3xl sm:text-4xl font-normal text-ink'>
-                        Meet Our Team
-                    </h2>
+  return (
+    <section className='bg-[#FFFFFF] py-20 lg:py-28'>
+      <div className='max-w-7xl mx-auto px-4 sm:px-6 lg:px-8'>
+        <div className='max-w-2xl mx-auto text-center mb-12 lg:mb-14 space-y-3'>
+          <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A]'>
+            The People Behind Viora Lanka
+          </p>
 
-                    <p className='mt-4 text-ink/65 leading-relaxed'>
-                        Our team brings together local knowledge, genuine hospitality,
-                        and a passion for creating meaningful journeys across Sri Lanka.
-                    </p>
-                </div>
+          <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight'>
+            Meet Our <em className='italic font-normal'>Team</em>
+          </h2>
 
-                <div className='grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 sm:gap-8'>
-                    {teamMembers.map((member) => (
-                        <article
-                            key={member.id}
-                            className='text-center'
-                        >
-                            {member.profileImage?.url ? (
-                                <div className='aspect-[4/5] overflow-hidden rounded bg-ivory mb-5'>
-                                    <img
-                                        src={member.profileImage.url}
-                                        alt={member.fullName}
-                                        className='w-full h-full object-cover'
-                                    />
-                                </div>
-                            ) : (
-                                <div className='aspect-[4/5] rounded bg-ivory border border-line mb-5 flex items-center justify-center'>
-                                    <span className='text-sm text-ink/50'>
-                                        {member.fullName}
-                                    </span>
-                                </div>
-                            )}
+          <p className='text-sm sm:text-base text-[#321259]/75 font-light leading-relaxed'>
+            Our team brings together local knowledge, genuine hospitality, and a passion for creating meaningful journeys across Sri Lanka.
+          </p>
+        </div>
 
-                            <h3 className='font-serif text-lg text-ink'>
-                                {member.fullName}
-                            </h3>
+        <div
+          className={
+            isSingleMember
+              ? 'flex justify-center'
+              : 'grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-6 justify-items-center'
+          }
+        >
+          {teamMembers.map((member) => (
+            <article
+              key={member.id}
+              className='group text-center max-w-[280px] w-full'
+            >
+              <div className='relative aspect-[4/5] w-full overflow-hidden rounded-2xl bg-[#431975]/10 mb-4'>
+                {member.profileImage?.url ? (
+                  <Image
+                    src={member.profileImage.url}
+                    alt={member.fullName}
+                    fill
+                    sizes='280px'
+                    className='object-cover object-[center_20%] transition-transform duration-700 ease-out group-hover:scale-105'
+                  />
+                ) : (
+                  <div className='w-full h-full bg-gradient-to-br from-[#431975] to-[#260D45] flex items-center justify-center p-6 text-sm text-[#FAF9F6]/85 font-serif'>
+                    <span>{member.fullName}</span>
+                  </div>
+                )}
+              </div>
 
-                            {member.position && (
-                                <p className='mt-1 text-xs uppercase tracking-wider text-gold-deep'>
-                                    {member.position}
-                                </p>
-                            )}
+              <h3 className='font-serif text-lg sm:text-xl text-[#321259] font-normal leading-snug'>
+                {member.fullName}
+              </h3>
 
-                            {member.shortBio && (
-                                <p className='mt-3 text-sm text-ink/60 leading-relaxed'>
-                                    {member.shortBio}
-                                </p>
-                            )}
-                        </article>
-                    ))}
-                </div>
-            </div>
-        </section>
-    )
+              {member.position && (
+                <p className='mt-1 text-[11px] uppercase tracking-[0.18em] font-semibold text-[#C8A24A]'>
+                  {member.position}
+                </p>
+              )}
+
+              {member.shortBio && (
+                <p className='mt-2.5 text-sm text-[#321259]/70 font-light leading-relaxed'>
+                  {member.shortBio}
+                </p>
+              )}
+            </article>
+          ))}
+        </div>
+      </div>
+    </section>
+  )
 }

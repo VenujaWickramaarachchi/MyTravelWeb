@@ -3,6 +3,7 @@
 import { useState } from 'react'
 import Image from 'next/image'
 import type { Testimonial } from '@/types/testimonials'
+import CulturalWatermark from '@/components/Shared/CulturalWatermark'
 
 interface HomeTestimonialsProps {
   testimonials: Testimonial[]
@@ -30,13 +31,19 @@ export default function HomeTestimonials({
   }
 
   return (
-    <section className='bg-[#FAF9F6] py-20 lg:py-28'>
-      <div className='max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center'>
+    <section className='relative overflow-hidden bg-[#FAF9F6] py-20 lg:py-28'>
+      <CulturalWatermark
+        src='/watermarks/yak-bera.png'
+        variant='light'
+        className='-left-12 top-1/2 -translate-y-1/2 w-64 lg:w-80 hidden md:block'
+      />
+
+      <div className='relative z-10 max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 text-center'>
         <p className='text-xs font-semibold uppercase tracking-[0.2em] text-[#C8A24A] mb-4'>
           Guest Reflections
         </p>
 
-        <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#1A102B] leading-[1.15] tracking-tight mb-10 sm:mb-12'>
+        <h2 className='font-serif text-3xl sm:text-4xl lg:text-5xl font-normal text-[#321259] leading-[1.15] tracking-tight mb-10 sm:mb-12'>
           What Our <em className='italic font-normal'>Travellers Say</em>
         </h2>
 
@@ -63,14 +70,14 @@ export default function HomeTestimonials({
           )}
 
           {active.testimonialText && (
-            <blockquote className='font-serif text-xl sm:text-2xl lg:text-[2rem] text-[#1A102B] font-normal italic leading-[1.45] tracking-tight'>
+            <blockquote className='font-serif text-xl sm:text-2xl lg:text-[2rem] text-[#321259] font-normal italic leading-[1.45] tracking-tight'>
               &ldquo;{active.testimonialText}&rdquo;
             </blockquote>
           )}
 
           <div className='flex flex-col items-center gap-3 pt-2'>
             {active.customerImage?.url && (
-              <div className='relative w-14 h-14 rounded-full overflow-hidden bg-[#1A102B]/5'>
+              <div className='relative w-14 h-14 rounded-full overflow-hidden bg-[#431975]/10'>
                 <Image
                   src={active.customerImage.url}
                   alt={active.customerName}
@@ -82,11 +89,11 @@ export default function HomeTestimonials({
             )}
 
             <div>
-              <p className='text-sm font-semibold uppercase tracking-[0.16em] text-[#1A102B]'>
+              <p className='text-sm font-semibold uppercase tracking-[0.16em] text-[#321259]'>
                 {active.customerName}
               </p>
               {active.customerCountry && (
-                <p className='text-xs text-[#1A102B]/60 font-light mt-1'>
+                <p className='text-xs text-[#321259]/65 font-light mt-1'>
                   {active.customerCountry}
                 </p>
               )}
@@ -101,7 +108,7 @@ export default function HomeTestimonials({
               type='button'
               onClick={handlePrev}
               aria-label='Previous testimonial'
-              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] hover:bg-[#1A102B] hover:text-[#FAF9F6] transition-colors cursor-pointer'
+              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#431975]/8 text-[#431975] hover:bg-[#5A2499] hover:text-[#FAF9F6] transition-colors cursor-pointer'
             >
               <span aria-hidden='true' className='text-sm'>
                 ←
@@ -118,7 +125,7 @@ export default function HomeTestimonials({
                   className={`h-2 rounded-full transition-all duration-300 cursor-pointer ${
                     idx === safeIndex
                       ? 'w-7 bg-[#C8A24A]'
-                      : 'w-2 bg-[#1A102B]/20 hover:bg-[#1A102B]/40'
+                      : 'w-2 bg-[#431975]/20 hover:bg-[#5A2499]/40'
                   }`}
                 />
               ))}
@@ -128,7 +135,7 @@ export default function HomeTestimonials({
               type='button'
               onClick={handleNext}
               aria-label='Next testimonial'
-              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#1A102B]/5 text-[#1A102B] hover:bg-[#1A102B] hover:text-[#FAF9F6] transition-colors cursor-pointer'
+              className='flex h-10 w-10 items-center justify-center rounded-full bg-[#431975]/8 text-[#431975] hover:bg-[#5A2499] hover:text-[#FAF9F6] transition-colors cursor-pointer'
             >
               <span aria-hidden='true' className='text-sm'>
                 →
