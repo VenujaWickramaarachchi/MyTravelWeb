@@ -7,6 +7,8 @@ import TourResults from '@/components/entities/Tour/TourResults'
 import { filterTours } from '@/lib/filters/tour-filters'
 import type { TourFilterParams } from '@/types/filter-types'
 
+export const dynamic = 'force-dynamic'
+
 interface ToursPageProps {
   searchParams: Promise<TourFilterParams>
 }
@@ -33,18 +35,11 @@ export default async function ToursPage({
     filters,
   )
 
-  const perPage = 12
-
-  const initialTours = filteredTours.slice(
-    0,
-    perPage,
-  )
+  const initialTours = filteredTours
 
   const total = filteredTours.length
 
-  const totalPages = Math.ceil(
-    total / perPage,
-  )
+  const totalPages = 1
 
   return (
     <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16 space-y-12">

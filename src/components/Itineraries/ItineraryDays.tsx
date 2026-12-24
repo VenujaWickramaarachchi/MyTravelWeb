@@ -4,6 +4,7 @@ import { useState } from 'react'
 import type { ItineraryPage } from '@/types/pages/itinerary-page'
 import type { TourItineraryDay } from '@/types/pages/tour-itinerary-day'
 import { CheckIcon } from '@/components/Shared/CardIcons'
+import DownloadItineraryButton from '../Shared/DownloadItineraryButton'
 
 interface Props {
   itinerary: ItineraryPage
@@ -27,14 +28,13 @@ export default function ItineraryDays({
   className = '',
 }: Props) {
   const days: TourItineraryDay[] = itinerary.relationships?.itineraryDays || []
-
+  const pdf =
+    itinerary.itineraryPdf ||
+    itinerary.relationships?.relatedTours?.find((t) => t.itineraryPdf?.url)
+      ?.itineraryPdf
   // Ensure Day 1 is expanded by default
   const defaultDayKey = days.length > 0 ? (days[0].dayNumber ?? 1) : 1
   const [openDays, setOpenDays] = useState<number[]>([defaultDayKey])
-
-  if (!days || days.length === 0) {
-    return null
-  }
 
   const toggleDay = (key: number) => {
     setOpenDays((prev) =>
@@ -65,6 +65,16 @@ export default function ItineraryDays({
           </h2>
         </div>
 
+        {/* Actions: Download PDF + Expand/Collapse All */}
+        <div className='flex flex-wrap items-center gap-4 self-start sm:self-auto'>
+          {pdf?.url && (
+            <DownloadItineraryButton
+              pdfUrl={pdf.url}
+              filename={pdf.filename || `${itinerary.slug}-itinerary.pdf`}
+            />
+          )}
+        </div>
+
         {/* Expand / Collapse All Toggle */}
         {days.length > 1 && (
           <button
@@ -74,9 +84,8 @@ export default function ItineraryDays({
           >
             <span>{allOpen ? 'Collapse All' : 'Expand All'}</span>
             <svg
-              className={`w-3.5 h-3.5 transform transition-transform duration-200 ${
-                allOpen ? 'rotate-180' : ''
-              }`}
+              className={`w-3.5 h-3.5 transform transition-transform duration-200 ${allOpen ? 'rotate-180' : ''
+                }`}
               fill='none'
               viewBox='0 0 24 24'
               stroke='currentColor'
@@ -89,7 +98,12 @@ export default function ItineraryDays({
       </header>
 
       {/* Accordion List */}
-      <div className='space-y-3.5 pt-1'>
+      {days.length === 0 ? (
+        <p className='text-sm text-ink/60 font-light'>
+          Detailed day-by-day pacing for this route is customized around your travel dates and preferences.
+        </p>
+      ) : (
+        <div className='space-y-3.5 pt-1'>
         {days.map((day, index) => {
           const dayKey = day.dayNumber ?? index + 1
           const isOpen = openDays.includes(dayKey)
@@ -106,11 +120,10 @@ export default function ItineraryDays({
           return (
             <div
               key={day.id || dayKey}
-              className={`rounded-xl border transition-all duration-300 overflow-hidden ${
-                isOpen
-                  ? 'border-gold/40 bg-paper shadow-2xs'
-                  : 'border-line bg-paper hover:border-gold/30'
-              }`}
+              className={`rounded-xl border transition-all duration-300 overflow-hidden ${isOpen
+                ? 'border-gold/40 bg-paper shadow-2xs'
+                : 'border-line bg-paper hover:border-gold/30'
+                }`}
             >
               {/* Accordion Header / Trigger Button */}
               <button
@@ -122,11 +135,10 @@ export default function ItineraryDays({
                 <div className='flex items-center gap-3.5 sm:gap-4 min-w-0'>
                   {/* Day Badge */}
                   <div
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-serif text-xs sm:text-sm font-semibold flex-shrink-0 transition-all ${
-                      isOpen
-                        ? 'bg-violet-deep text-ivory border-2 border-gold shadow-xs'
-                        : 'bg-ivory border border-line text-ink/75 group-hover:border-gold/60 group-hover:text-ink'
-                    }`}
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-serif text-xs sm:text-sm font-semibold flex-shrink-0 transition-all ${isOpen
+                      ? 'bg-violet-deep text-ivory border-2 border-gold shadow-xs'
+                      : 'bg-ivory border border-line text-ink/75 group-hover:border-gold/60 group-hover:text-ink'
+                      }`}
                   >
                     {String(dayKey).padStart(2, '0')}
                   </div>
@@ -153,11 +165,10 @@ export default function ItineraryDays({
 
                 {/* Chevron Toggle Icon */}
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 border transition-all duration-300 ${
-                    isOpen
-                      ? 'bg-gold/15 border-gold/30 text-gold-deep rotate-180'
-                      : 'bg-ivory border-line text-ink/40 group-hover:text-gold-deep group-hover:border-gold/40'
-                  }`}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 border transition-all duration-300 ${isOpen
+                    ? 'bg-gold/15 border-gold/30 text-gold-deep rotate-180'
+                    : 'bg-ivory border-line text-ink/40 group-hover:text-gold-deep group-hover:border-gold/40'
+                    }`}
                 >
                   <svg
                     className='w-3.5 h-3.5'
@@ -271,37 +282,37 @@ export default function ItineraryDays({
                   {/* Places Visited / Included Experiences Pills */}
                   {(day.relationships?.placesVisited?.length > 0 ||
                     day.relationships?.experiences?.length > 0) && (
-                    <div className='pt-2 flex flex-wrap gap-2'>
-                      {day.relationships?.placesVisited?.map((place) => (
-                        <span
-                          key={place.id}
-                          className='inline-flex items-center text-xs font-medium text-ink bg-ivory border border-line px-2.5 py-1 rounded-md'
-                        >
-                          📍 {place.title}
-                        </span>
-                      ))}
-                      {day.relationships?.experiences?.map((exp) => (
-                        <span
-                          key={exp.id}
-                          className='inline-flex items-center text-xs font-medium text-fern bg-fern/10 border border-fern/20 px-2.5 py-1 rounded-md'
-                        >
-                          ✦ {exp.title}
-                        </span>
-                      ))}
-                    </div>
-                  )}
+                      <div className='pt-2 flex flex-wrap gap-2'>
+                        {day.relationships?.placesVisited?.map((place) => (
+                          <span
+                            key={place.id}
+                            className='inline-flex items-center text-xs font-medium text-ink bg-ivory border border-line px-2.5 py-1 rounded-md'
+                          >
+                            📍 {place.title}
+                          </span>
+                        ))}
+                        {day.relationships?.experiences?.map((exp) => (
+                          <span
+                            key={exp.id}
+                            className='inline-flex items-center text-xs font-medium text-fern bg-fern/10 border border-fern/20 px-2.5 py-1 rounded-md'
+                          >
+                            ✦ {exp.title}
+                          </span>
+                        ))}
+                      </div>
+                    )}
 
                   {/* Stay & Meals Footer Strip */}
-                  {(day.meals?.length > 0 || day.relationships?.accommodation) && (
+                  {day.meals?.length > 0 && (
                     <div className='pt-3 sm:pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/80'>
-                      {day.relationships?.accommodation && (
+                      {/* {day.relationships?.accommodation && (
                         <div className='flex items-center gap-1.5'>
                           <span>🏨 Stay:</span>
                           <span className='font-semibold text-violet-deep'>
                             {day.relationships.accommodation.title}
                           </span>
                         </div>
-                      )}
+                      )} */}
 
                       {day.meals?.length > 0 && (
                         <div className='flex items-center gap-1.5'>
@@ -319,6 +330,7 @@ export default function ItineraryDays({
           )
         })}
       </div>
+      )}
     </section>
   )
 }

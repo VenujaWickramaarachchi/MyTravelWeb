@@ -1,4 +1,30 @@
 import { MediaImage } from '@/types/media-image'
+import { PdfFile } from '@/types/tour'
+
+function normalizePdf(pdf: any): PdfFile | null {
+  if (!pdf) return null
+
+  // If ACF returned a File Array/Object
+  if (typeof pdf === 'object' && pdf.url) {
+    return {
+      id: pdf.ID ?? pdf.id,
+      url: pdf.url,
+      filename: pdf.filename || '',
+      title: pdf.title || '',
+    }
+  }
+
+  // If ACF returned a URL string
+  if (typeof pdf === 'string' && pdf.length > 0) {
+    return {
+      url: pdf,
+    }
+  }
+
+  // If ACF returned an attachment ID (number), return null here
+  // because fetchMediaById() in getTour() / getItinerary() will resolve it
+  return null
+}
 
 function normalizeGalleryImage(image: any): MediaImage | null {
   if (!image || typeof image !== 'object') {
@@ -78,6 +104,7 @@ export function transformTour(tour: any) {
     exclusions: tour.acf?.exclusions || '',
 
     faqContent: tour.acf?.faq_content || '',
+    itineraryPdf: normalizePdf(tour.acf?.itinerary_pdf),
 
     // Relationships
     destinations: tour.acf?.destinations || [],
@@ -110,3 +137,4 @@ export function transformTour(tour: any) {
     breadcrumbLabel: tour.acf?.breadcrumb_label || '',
   }
 }
+

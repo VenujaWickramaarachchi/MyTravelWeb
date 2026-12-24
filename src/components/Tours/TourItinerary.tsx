@@ -2,6 +2,8 @@
 
 import { useState } from 'react'
 import { TourPage } from '@/types/pages/tour-page'
+import DownloadItineraryButton from '../Shared/DownloadItineraryButton'
+
 import type { TourItineraryDay } from '@/types/pages/tour-itinerary-day'
 
 interface TourItineraryProps {
@@ -18,6 +20,9 @@ export default function TourItinerary({
   // Ensure Day 1 is expanded by default
   const defaultDayKey = itineraryDays.length > 0 ? (itineraryDays[0].dayNumber ?? 1) : 1
   const [openDays, setOpenDays] = useState<number[]>([defaultDayKey])
+
+  // Use the tour's own PDF if uploaded, otherwise fall back to the linked itinerary's PDF
+  const pdf = tour.itineraryPdf || tour.relationships.itinerary?.itineraryPdf
 
   if (!tour.relationships.itinerary && itineraryDays.length === 0) {
     return null
@@ -39,6 +44,7 @@ export default function TourItinerary({
 
   const allOpen = itineraryDays.length > 0 && openDays.length === itineraryDays.length
 
+
   return (
     <section className={`space-y-6 pt-2 ${className}`}>
       {/* Section Header */}
@@ -52,6 +58,17 @@ export default function TourItinerary({
           </h2>
         </div>
 
+        {/* Actions: Download PDF + Expand/Collapse All */}
+        <div className='flex flex-wrap items-center gap-4 self-start sm:self-auto'>
+          {pdf?.url && (
+            <DownloadItineraryButton
+              pdfUrl={pdf.url}
+              filename={pdf.filename || `${tour.slug}-itinerary.pdf`}
+            />
+          )}
+        </div>
+
+
         {/* Expand / Collapse All Toggle */}
         {itineraryDays.length > 1 && (
           <button
@@ -61,9 +78,8 @@ export default function TourItinerary({
           >
             <span>{allOpen ? 'Collapse All' : 'Expand All'}</span>
             <svg
-              className={`w-3.5 h-3.5 transform transition-transform duration-200 ${
-                allOpen ? 'rotate-180' : ''
-              }`}
+              className={`w-3.5 h-3.5 transform transition-transform duration-200 ${allOpen ? 'rotate-180' : ''
+                }`}
               fill='none'
               viewBox='0 0 24 24'
               stroke='currentColor'
@@ -103,11 +119,10 @@ export default function TourItinerary({
           return (
             <div
               key={day.id || dayKey}
-              className={`rounded-xl border transition-all duration-300 overflow-hidden ${
-                isOpen
-                  ? 'border-gold/40 bg-paper shadow-2xs'
-                  : 'border-line bg-paper hover:border-gold/30'
-              }`}
+              className={`rounded-xl border transition-all duration-300 overflow-hidden ${isOpen
+                ? 'border-gold/40 bg-paper shadow-2xs'
+                : 'border-line bg-paper hover:border-gold/30'
+                }`}
             >
               {/* Accordion Header / Trigger Button */}
               <button
@@ -119,11 +134,10 @@ export default function TourItinerary({
                 <div className='flex items-center gap-3.5 sm:gap-4 min-w-0'>
                   {/* Day Badge */}
                   <div
-                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-serif text-xs sm:text-sm font-semibold flex-shrink-0 transition-all ${
-                      isOpen
-                        ? 'bg-violet-deep text-ivory border-2 border-gold shadow-xs'
-                        : 'bg-ivory border border-line text-ink/75 group-hover:border-gold/60 group-hover:text-ink'
-                    }`}
+                    className={`w-9 h-9 sm:w-10 sm:h-10 rounded-full flex items-center justify-center font-serif text-xs sm:text-sm font-semibold flex-shrink-0 transition-all ${isOpen
+                      ? 'bg-violet-deep text-ivory border-2 border-gold shadow-xs'
+                      : 'bg-ivory border border-line text-ink/75 group-hover:border-gold/60 group-hover:text-ink'
+                      }`}
                   >
                     {String(dayKey).padStart(2, '0')}
                   </div>
@@ -150,11 +164,10 @@ export default function TourItinerary({
 
                 {/* Chevron Toggle Icon */}
                 <div
-                  className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 border transition-all duration-300 ${
-                    isOpen
-                      ? 'bg-gold/15 border-gold/30 text-gold-deep rotate-180'
-                      : 'bg-ivory border-line text-ink/40 group-hover:text-gold-deep group-hover:border-gold/40'
-                  }`}
+                  className={`w-7 h-7 rounded-full flex items-center justify-center flex-shrink-0 border transition-all duration-300 ${isOpen
+                    ? 'bg-gold/15 border-gold/30 text-gold-deep rotate-180'
+                    : 'bg-ivory border-line text-ink/40 group-hover:text-gold-deep group-hover:border-gold/40'
+                    }`}
                 >
                   <svg
                     className='w-3.5 h-3.5'
@@ -276,14 +289,14 @@ export default function TourItinerary({
                   {/* Stay & Meals Footer Strip */}
                   {(day.meals.length > 0 || day.relationships.accommodation) && (
                     <div className='pt-3 sm:pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-3 text-xs text-ink/80'>
-                      {day.relationships.accommodation && (
+                      {/* {day.relationships.accommodation && (
                         <div className='flex items-center gap-1.5'>
                           <span>🏨 Stay:</span>
                           <span className='font-semibold text-violet-deep'>
                             {day.relationships.accommodation.title}
                           </span>
                         </div>
-                      )}
+                      )} */}
 
                       {day.meals.length > 0 && (
                         <div className='flex items-center gap-1.5'>

@@ -6,8 +6,8 @@ import ItinerarySidebar from '@/components/Itineraries/ItinerarySidebar'
 import ItineraryOverview from '@/components/Itineraries/ItineraryOverview'
 import ItineraryRoute from '@/components/Itineraries/ItineraryRoute'
 import ItineraryDays from '@/components/Itineraries/ItineraryDays'
+import ItineraryDestinations from '@/components/Itineraries/ItineraryDestinations'
 import ItineraryExperiences from '@/components/Itineraries/ItineraryExperiences'
-import ItineraryAccommodations from '@/components/Itineraries/ItineraryAccommodations'
 import ItineraryRelatedTours from '@/components/Itineraries/ItineraryRelatedTours'
 import ItineraryCTA from '@/components/Itineraries/ItineraryCTA'
 
@@ -17,6 +17,8 @@ import AEOAnswerSchema from '@/components/SEO/AEOAnswerSchema'
 import AEOContent from '@/components/SEO/AEOContent'
 import BreadcrumbSchema from '@/components/SEO/BreadCrumbSchema'
 import { createBreadcrumbs } from '@/lib/breadcrumbs'
+
+export const dynamic = 'force-dynamic'
 
 interface Props {
   params: Promise<{
@@ -122,8 +124,8 @@ export default async function ItineraryPage({ params }: Props) {
           4. FULL-WIDTH RELATIONSHIP SHOWCASES
           ============================================================== */}
       <div className='mt-12 sm:mt-20 lg:mt-24 space-y-12 sm:space-y-20 lg:space-y-24'>
-        {/* Recommended Accommodations Along This Route */}
-        <ItineraryAccommodations itinerary={itinerary} />
+        {/* Destinations Along This Route */}
+        <ItineraryDestinations itinerary={itinerary} />
 
         {/* Included Experiences on This Route */}
         <ItineraryExperiences itinerary={itinerary} />

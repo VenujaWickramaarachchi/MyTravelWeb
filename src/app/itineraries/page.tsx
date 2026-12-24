@@ -7,6 +7,8 @@ import ItineraryResults from '@/components/entities/Itinerary/ItineraryResults'
 
 import type { ItineraryFilterParams } from '@/types/filter-types'
 
+export const dynamic = 'force-dynamic'
+
 interface ItinerariesPageProps {
   searchParams: Promise<ItineraryFilterParams>
 }

@@ -1,3 +1,31 @@
+
+import { PdfFile } from '@/types/itinerary' // or wherever you keep PdfFile
+
+function normalizePdf(pdf: any): PdfFile | null {
+  if (!pdf) return null
+
+  // If ACF returned a File Array/Object
+  if (typeof pdf === 'object' && pdf.url) {
+    return {
+      id: pdf.ID ?? pdf.id,
+      url: pdf.url,
+      filename: pdf.filename || '',
+      title: pdf.title || '',
+    }
+  }
+
+  // If ACF returned a URL string
+  if (typeof pdf === 'string' && pdf.length > 0) {
+    return {
+      url: pdf,
+    }
+  }
+
+  // If ACF returned an attachment ID (number), return null here
+  // because fetchMediaById() in getTour() / getItinerary() will resolve it
+  return null
+}
+
 export function transformItinerary(itinerary: any) {
   return {
     id: itinerary.id,
@@ -13,7 +41,7 @@ export function transformItinerary(itinerary: any) {
     heroSubtitle: itinerary.acf?.hero_subtitle || '',
     heroImage: itinerary.acf?.hero_image || null,
     itineraryOverview: itinerary.acf?.itinerary_overview || '',
-
+    itineraryPdf: normalizePdf(itinerary.acf?.itinerary_pdf),
     // Route
     startingLocation: itinerary.acf?.starting_location || '',
     endingLocation: itinerary.acf?.ending_location || '',

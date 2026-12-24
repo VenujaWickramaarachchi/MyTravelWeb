@@ -149,56 +149,56 @@ export default function ItineraryDayCard({ day }: Props) {
         {/* Places Visited & Experiences Badges */}
         {(day.relationships.placesVisited.length > 0 ||
           day.relationships.experiences.length > 0) && (
-          <div className='pt-2 space-y-3'>
-            {day.relationships.placesVisited.length > 0 && (
-              <div>
-                <span className='text-xs font-semibold uppercase tracking-wider text-ink/60 block mb-2'>
-                  Places Visited
-                </span>
-                <div className='flex flex-wrap gap-2'>
-                  {day.relationships.placesVisited.map((place) => (
-                    <span
-                      key={place.id}
-                      className='inline-flex items-center text-xs font-medium text-ink bg-ivory border border-line px-3 py-1 rounded'
-                    >
-                      📍 {place.title}
-                    </span>
-                  ))}
+            <div className='pt-2 space-y-3'>
+              {day.relationships.placesVisited.length > 0 && (
+                <div>
+                  <span className='text-xs font-semibold uppercase tracking-wider text-ink/60 block mb-2'>
+                    Places Visited
+                  </span>
+                  <div className='flex flex-wrap gap-2'>
+                    {day.relationships.placesVisited.map((place) => (
+                      <span
+                        key={place.id}
+                        className='inline-flex items-center text-xs font-medium text-ink bg-ivory border border-line px-3 py-1 rounded'
+                      >
+                        📍 {place.title}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
+              )}
 
-            {day.relationships.experiences.length > 0 && (
-              <div>
-                <span className='text-xs font-semibold uppercase tracking-wider text-ink/60 block mb-2'>
-                  Included Experiences
-                </span>
-                <div className='flex flex-wrap gap-2'>
-                  {day.relationships.experiences.map((experience) => (
-                    <span
-                      key={experience.id}
-                      className='inline-flex items-center text-xs font-medium text-fern bg-fern/10 border border-fern/20 px-3 py-1 rounded'
-                    >
-                      ✦ {experience.title}
-                    </span>
-                  ))}
+              {day.relationships.experiences.length > 0 && (
+                <div>
+                  <span className='text-xs font-semibold uppercase tracking-wider text-ink/60 block mb-2'>
+                    Included Experiences
+                  </span>
+                  <div className='flex flex-wrap gap-2'>
+                    {day.relationships.experiences.map((experience) => (
+                      <span
+                        key={experience.id}
+                        className='inline-flex items-center text-xs font-medium text-fern bg-fern/10 border border-fern/20 px-3 py-1 rounded'
+                      >
+                        ✦ {experience.title}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </div>
-            )}
-          </div>
-        )}
+              )}
+            </div>
+          )}
 
         {/* Footer: Meals & Accommodation */}
         {(day.meals.length > 0 || day.relationships.accommodation) && (
           <div className='pt-4 border-t border-line/60 flex flex-wrap items-center justify-between gap-3 text-xs'>
-            {day.relationships.accommodation && (
+            {/* {day.relationships.accommodation && (
               <div className='flex items-center gap-1.5 text-ink/80'>
                 <span>🏨 Stay:</span>
                 <span className='font-semibold text-violet'>
                   {day.relationships.accommodation.title}
                 </span>
               </div>
-            )}
+            )} */}
 
             {day.meals.length > 0 && (
               <div className='flex items-center gap-1.5 text-ink/80'>

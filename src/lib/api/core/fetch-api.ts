@@ -29,9 +29,7 @@ export async function fetchAPI(
       res = await fetch(
         `${WORDPRESS_URL}/wp-json/wp/v2/${endpoint}`,
         {
-          next: {
-            revalidate: 60,
-          },
+          cache: 'no-store',
         },
       )
 

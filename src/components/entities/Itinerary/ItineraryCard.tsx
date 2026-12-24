@@ -30,9 +30,7 @@ export default function ItineraryCard({
     itinerary.socialImage?.url ||
     (typeof itinerary.heroImage === 'string' ? itinerary.heroImage : null)
 
-  const sideLabel = itinerary.bestFor
-    ? `${itinerary.bestFor.toUpperCase()}`
-    : 'CURATED ROUTE'
+  const sideLabel = 'CURATED ROUTE'
 
   const routeText =
     itinerary.startingLocation && itinerary.endingLocation
@@ -41,12 +39,8 @@ export default function ItineraryCard({
       ? itinerary.startingLocation.toUpperCase()
       : null
 
-  const idealForText = itinerary.bestFor
-    ? itinerary.bestFor.toUpperCase()
-    : null
-
-  // Streamlined Data: Combine route and ideal-for onto a single spaced line
-  const streamlinedData = [routeText, idealForText].filter(Boolean).join('  —  ')
+  // Streamlined Data: Show route only (Best For tag removed for a cleaner card)
+  const streamlinedData = routeText || ''
 
   // Tailored editorial proportion: Default to 4:3 with 1:1 or 4:5 options
   const aspectClass =

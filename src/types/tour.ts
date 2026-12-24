@@ -33,6 +33,7 @@ export interface Tour {
   inclusions: string
   exclusions: string
   faqContent: string
+  itineraryPdf?: PdfFile | null
 
   // Relationships
   destinations: number[]
@@ -63,4 +64,15 @@ export interface Tour {
 
   // Breadcrumb
   breadcrumbLabel: string
+
+
 }
+
+export interface PdfFile {
+  id?: number
+  url: string
+  filename?: string
+  title?: string
+}
+
+// Add this optional property to both Tour and Itinerary interfaces:

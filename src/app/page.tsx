@@ -1,5 +1,7 @@
 import Link from 'next/link'
 
+export const dynamic = 'force-dynamic'
+
 import { getDestinations } from '@/lib/api/destination'
 import { getTours } from '@/lib/api/tour'
 import { getExperiences } from '@/lib/api/experience'
@@ -66,15 +68,19 @@ export default async function HomePage() {
     .filter((destination: Destination) => destination.featuredDestination)
     .slice(0, 6)
 
-  const featuredTours = tours.filter((tour) => tour.featuredTour).slice(0, 6)
+  const featuredTours = [...tours].sort(
+    (a, b) => Number(Boolean(b.featuredTour)) - Number(Boolean(a.featuredTour)),
+  )
 
   const featuredExperiences = experiences
     .filter((experience) => experience.featuredExperience)
     .slice(0, 6)
 
-  const featuredItineraries = itineraries
-    .filter((itinerary) => itinerary.featuredItinerary)
-    .slice(0, 6)
+  const featuredItinerariesList = itineraries.filter(
+    (itinerary) => itinerary.featuredItinerary,
+  )
+  const featuredItineraries =
+    featuredItinerariesList.length > 0 ? featuredItinerariesList : itineraries
 
   const featuredTravelGuides = travelGuides
     .filter((guide) => guide.featuredTravelGuide)

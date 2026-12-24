@@ -12,11 +12,7 @@ export default function ItineraryAccommodations({
   itinerary,
   className = '',
 }: Props) {
-  const accommodations = itinerary.relationships.accommodationSuggestions
-
-  if (!accommodations || accommodations.length === 0) {
-    return null
-  }
+  const accommodations = itinerary.relationships.accommodationSuggestions || []
 
   return (
     <section className={`my-12 sm:my-20 lg:my-24 ${className}`}>
@@ -36,14 +32,20 @@ export default function ItineraryAccommodations({
           </p>
         </header>
 
-        <EntityGrid columns={3}>
-          {accommodations.map((accommodation) => (
-            <AccommodationCard
-              key={accommodation.id}
-              accommodation={accommodation}
-            />
-          ))}
-        </EntityGrid>
+        {accommodations.length === 0 ? (
+          <p className='text-sm text-ink/60 font-light'>
+            Boutique stays and luxury retreats for this route are handpicked to match your travel style.
+          </p>
+        ) : (
+          <EntityGrid columns={3}>
+            {accommodations.map((accommodation) => (
+              <AccommodationCard
+                key={accommodation.id}
+                accommodation={accommodation}
+              />
+            ))}
+          </EntityGrid>
+        )}
       </div>
     </section>
   )

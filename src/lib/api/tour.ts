@@ -1,5 +1,6 @@
 import { fetchAPI } from './core/fetch-api'
 import { fetchByIds } from './core/fetch-by-ids'
+import { fetchMediaById } from './core/fetch-media'
 
 import { transformDestination } from '../transformers/destination'
 import { transformExperience } from '../transformers/experience'
@@ -31,7 +32,7 @@ export interface PaginatedTours {
 
 }export async function getTours({
   page = 1,
-  perPage = 12,
+  perPage = 100,
   region,
   tourType,
 }: GetToursParams = {}): Promise<PaginatedTours> {
@@ -56,21 +57,38 @@ export interface PaginatedTours {
     },
   )
 
+  const allItems = Array.isArray(response?.data) ? [...response.data] : []
+  const total = Number(response?.headers?.get?.('X-WP-Total') || allItems.length)
+  const totalPages = Number(response?.headers?.get?.('X-WP-TotalPages') || 1)
+
+  // If caller requested 100+ items on page 1, fetch all remaining pages automatically
+  if (page === 1 && perPage >= 100 && totalPages > 1) {
+    const remainingPages = await Promise.all(
+      Array.from({ length: totalPages - 1 }, (_, i) => {
+        const nextParams = new URLSearchParams(params)
+        nextParams.set('page', String(i + 2))
+        return fetchAPI(`tour?${nextParams.toString()}`)
+      }),
+    )
+    for (const pageItems of remainingPages) {
+      if (Array.isArray(pageItems)) {
+        allItems.push(...pageItems)
+      }
+    }
+  }
+
   return {
-    tours: Array.isArray(response?.data)
-      ? response.data.map(transformTour)
-      : [],
-    total: Number(response?.headers?.get?.('X-WP-Total') || 0),
-    totalPages: Number(
-      response?.headers?.get?.('X-WP-TotalPages') || 0,
-    ),
+    tours: allItems.map(transformTour),
+    total,
+    totalPages,
     currentPage: page,
   }
 }
 
 export async function getTour(slug: string): Promise<TourPage | null> {
   try {
-    const data = await fetchAPI(`tour?slug=${slug}&_embed`)
+    const decodedSlug = decodeURIComponent(slug)
+    const data = await fetchAPI(`tour?slug=${encodeURIComponent(decodedSlug)}&_embed`)
     const tour = Array.isArray(data) ? data[0] : null
 
     if (!tour) {
@@ -78,27 +96,39 @@ export async function getTour(slug: string): Promise<TourPage | null> {
     }
 
     const tourData = transformTour(tour)
+    // ...inside getTour(), alongside destinationIds, experienceIds, etc.:
+    const itineraryPdfId = tour.acf?.itinerary_pdf || null
 
-  // Relationship IDs from ACF
-  const destinationIds = tour.acf?.destinations || []
+    console.log('itinerary_pdf raw:', tour.acf?.itinerary_pdf)
 
-  const experienceIds = tour.acf?.experiences || []
 
-  const accommodationIds = tour.acf?.accommodations || []
+    // Relationship IDs from ACF
+    const destinationIds = tour.acf?.destinations || []
 
-  const testimonialResponse = await fetchAPI('testimonials?_embed')
+    const experienceIds = tour.acf?.experiences || []
 
-  const testimonials: Testimonial[] = testimonialResponse
-    .map(transformTestimonial)
-    .filter((testimonial: Testimonial) => testimonial.relatedTour === tour.id)
+    const accommodationIds = tour.acf?.accommodations || []
 
-  const itineraryId = tour.acf?.itinerary || null
+    const testimonialResponse = await fetchAPI('testimonials?_embed')
 
-  const itineraryDayIds = tour.acf?.itinerary_days || []
+    const testimonials: Testimonial[] = testimonialResponse
+      .map(transformTestimonial)
+      .filter((testimonial: Testimonial) => testimonial.relatedTour === tour.id)
 
-  // Fetch related content
-  const [destinations, experiences, accommodations, itinerary, itineraryDays] =
-    await Promise.all([
+    const itineraryId = tour.acf?.itinerary || null
+
+    const itineraryDayIds = tour.acf?.itinerary_days || []
+
+
+    // Fetch related content
+    const [
+      destinations,
+      experiences,
+      accommodations,
+      itinerary,
+      itineraryDays,
+      itineraryPdf,
+    ] = await Promise.all([
       fetchByIds('destination', destinationIds).then((items) =>
         items.map(transformDestination),
       ),
@@ -112,9 +142,17 @@ export async function getTour(slug: string): Promise<TourPage | null> {
       ),
 
       itineraryId
-        ? fetchByIds('itinerary', [itineraryId]).then((items) =>
-          items.length > 0 ? transformItinerary(items[0]) : null,
-        )
+        ? fetchByIds('itinerary', [itineraryId]).then(async (items) => {
+          if (items.length === 0) return null
+          const transformed = transformItinerary(items[0])
+          if (!transformed.itineraryPdf && items[0]?.acf?.itinerary_pdf) {
+            const resolvedPdf = await fetchMediaById(items[0].acf.itinerary_pdf)
+            if (resolvedPdf) {
+              return { ...transformed, itineraryPdf: resolvedPdf }
+            }
+          }
+          return transformed
+        })
         : Promise.resolve(null),
 
       fetchByIds('itinerary-days', itineraryDayIds).then(async (items) => {
@@ -141,12 +179,9 @@ export async function getTour(slug: string): Promise<TourPage | null> {
 
             return {
               ...day,
-
               relationships: {
                 placesVisited: placesVisited.map(transformDestination),
-
                 experiences: experiences.map(transformExperience),
-
                 accommodation:
                   accommodation.length > 0
                     ? transformAccommodation(accommodation[0])
@@ -158,22 +193,27 @@ export async function getTour(slug: string): Promise<TourPage | null> {
 
         return connectedDays
       }),
+
+      fetchMediaById(itineraryPdfId),
+
     ])
 
-  return {
-    ...tourData,
+    return {
+      ...tourData,
+      itineraryPdf: itineraryPdf || tourData.itineraryPdf,
+      relationships: {
+        destinations,
+        experiences,
+        accommodations,
+        itinerary,
+        itineraryDays,
+        testimonials,
+      },
 
-    relationships: {
-      destinations,
-      experiences,
-      accommodations,
-      itinerary,
-      itineraryDays,
-      testimonials,
-    },
+    }
+    console.log('itineraryPdf resolved:', itineraryPdf)
+  } catch (error) {
+    console.warn(`[getTour] Error fetching tour ${slug}:`, error)
+    return null
   }
-} catch (error) {
-  console.warn(`[getTour] Error fetching tour ${slug}:`, error)
-  return null
-}
 }

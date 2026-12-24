@@ -1,6 +1,6 @@
 'use client'
 
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 import EntityGrid from '@/components/entities/EntityGrid'
 import TourCard from '@/components/entities/Tour/TourCard'
@@ -24,8 +24,14 @@ export default function TourResults({
 }: TourResultsProps) {
     const [tours, setTours] = useState<Tour[]>(initialTours)
     const [currentPage, setCurrentPage] = useState(1)
-    const [totalPages] = useState(initialTotalPages)
+    const [totalPages, setTotalPages] = useState(initialTotalPages)
     const [isLoading, setIsLoading] = useState(false)
+
+    useEffect(() => {
+        setTours(initialTours)
+        setCurrentPage(1)
+        setTotalPages(initialTotalPages)
+    }, [initialTours, initialTotalPages])
 
     const featuredTours = tours.filter(
         (tour) => tour.featuredTour,

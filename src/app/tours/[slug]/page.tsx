@@ -24,6 +24,8 @@ import AEOContent from '@/components/SEO/AEOContent'
 
 import { generateSEO } from '@/lib/seo'
 
+export const dynamic = 'force-dynamic'
+
 interface TourPageProps {
   params: Promise<{
     slug: string

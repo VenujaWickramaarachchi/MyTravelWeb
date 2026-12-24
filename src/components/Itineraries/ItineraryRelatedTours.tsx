@@ -12,11 +12,7 @@ export default function ItineraryRelatedTours({
   itinerary,
   className = '',
 }: Props) {
-  const tours = itinerary.relationships.relatedTours
-
-  if (!tours || tours.length === 0) {
-    return null
-  }
+  const tours = itinerary.relationships.relatedTours || []
 
   return (
     <section className={`my-12 sm:my-20 lg:my-24 ${className}`}>
@@ -36,11 +32,17 @@ export default function ItineraryRelatedTours({
           </p>
         </header>
 
-        <EntityGrid columns={3}>
-          {tours.map((tour) => (
-            <TourCard key={tour.id} tour={tour} />
-          ))}
-        </EntityGrid>
+        {tours.length === 0 ? (
+          <p className='text-sm text-ink/60 font-light'>
+            Custom private tours following this route can be tailored to your dates and preferences.
+          </p>
+        ) : (
+          <EntityGrid columns={3}>
+            {tours.map((tour) => (
+              <TourCard key={tour.id} tour={tour} />
+            ))}
+          </EntityGrid>
+        )}
       </div>
     </section>
   )

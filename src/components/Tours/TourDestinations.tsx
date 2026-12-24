@@ -1,6 +1,6 @@
 import { TourPage } from '@/types/pages/tour-page'
-import DestinationCard from '@/components/entities/Destination/DestinationCard'
-import EntityGrid from '@/components/entities/EntityGrid'
+import HomeEntityCarousel from '@/components/Home/HomeEntityCarousel'
+import { HomeDestinationCard } from '@/components/Home/HomeEditorialCards'
 import { BespokeLotusIcon } from '@/components/Shared/CardIcons'
 
 interface TourDestinationsProps {
@@ -36,11 +36,28 @@ export default function TourDestinations({
           </p>
         </header>
 
-        <EntityGrid columns={3}>
-          {destinations.map((destination) => (
-            <DestinationCard key={destination.id} destination={destination} />
-          ))}
-        </EntityGrid>
+        {destinations.length >= 4 ? (
+          <HomeEntityCarousel
+            ariaLabel='Destinations explored on this tour'
+            aspectRatio='auto'
+          >
+            {destinations.map((destination) => (
+              <HomeDestinationCard
+                key={destination.id}
+                destination={destination}
+              />
+            ))}
+          </HomeEntityCarousel>
+        ) : (
+          <div className='grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8'>
+            {destinations.map((destination) => (
+              <HomeDestinationCard
+                key={destination.id}
+                destination={destination}
+              />
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )

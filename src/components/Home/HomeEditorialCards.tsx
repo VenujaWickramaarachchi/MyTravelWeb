@@ -231,12 +231,12 @@ export function HomeItineraryCard({ itinerary }: { itinerary: Itinerary }) {
   const routeLabel =
     itinerary.startingLocation && itinerary.endingLocation
       ? `${itinerary.startingLocation} → ${itinerary.endingLocation}`
-      : itinerary.startingLocation || itinerary.bestFor || 'Tailored Route'
+      : itinerary.startingLocation || 'Tailored Route'
 
   const dayCountMatch = itinerary.title.match(/(\d+)\s*[-–]?\s*Day/i)
   const badgeText = dayCountMatch
     ? `${dayCountMatch[1]} Days`
-    : itinerary.bestFor || 'Curated Route'
+    : 'Curated Route'
 
   return (
     <article className='h-full'>

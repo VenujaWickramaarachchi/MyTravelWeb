@@ -140,10 +140,10 @@ export default function HomePhilosophyBento({
 
             <div className='pt-6'>
               <Link
-                href='/accommodations'
+                href='/experiences'
                 className='inline-flex items-center gap-2 text-xs uppercase tracking-[0.18em] font-semibold text-[#D4AF37] hover:text-white transition-colors'
               >
-                <span>Explore Sanctuaries</span>
+                <span>Explore Experiences</span>
                 <span aria-hidden='true'>→</span>
               </Link>
             </div>

@@ -1,3 +1,12 @@
+
+export interface PdfFile {
+  id?: number
+  url: string
+  filename?: string
+  title?: string
+}
+
+
 export interface Itinerary {
   id: number
   title: string
@@ -13,7 +22,7 @@ export interface Itinerary {
   heroSubtitle: string
   heroImage: any | null
   itineraryOverview: string
-
+  itineraryPdf?: PdfFile | null
   // Route
   startingLocation: string
   endingLocation: string
