@@ -1,5 +1,7 @@
 import { getTour } from '@/lib/wordpress'
 
+import { notFound } from 'next/navigation'
+
 import TourHeroGrid from '@/components/Tours/TourHeroGrid'
 import TourHeader from '@/components/Tours/TourHeader'
 import TourSidebar from '@/components/Tours/TourSidebar'
@@ -48,7 +50,7 @@ export async function generateMetadata({
   return generateSEO({
     seoTitle: tour.seoTitle || tour.title,
     metaDescription: tour.metaDescription,
-    canonicalUrl: tour.canonicalUrl,
+    canonicalUrl: tour.canonicalUrl || `https://vioralanka.com/tours/${tour.slug}`,
     noIndex: tour.noIndex,
     ogTitle: tour.ogTitle,
     ogDescription: tour.ogDescription,
@@ -62,14 +64,24 @@ export default async function TourPage({ params }: TourPageProps) {
   const tour = await getTour(slug)
 
   if (!tour) {
-    return (
-      <main className='max-w-4xl mx-auto px-4 py-24 text-center space-y-4'>
-        <h1 className='font-serif text-3xl sm:text-4xl text-ink'>Tour Not Found</h1>
-        <p className='text-ink/70'>
-          The tour you are looking for is currently unavailable.
-        </p>
-      </main>
-    )
+    notFound()
+  }
+  const pageUrl = `https://vioralanka.com/tours/${tour.slug}`
+
+  const touristTripSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    '@id': `${pageUrl}#trip`,
+    name: tour.seoTitle || tour.title,
+    description: tour.metaDescription,
+    url: pageUrl,
+    ...(tour.socialImage?.url ? { image: tour.socialImage.url } : {}),
+    provider: {
+      '@type': 'TravelAgency',
+      '@id': 'https://vioralanka.com/#organization',
+      name: 'Viora Lanka',
+      url: 'https://vioralanka.com',
+    },
   }
 
   const breadcrumbItems = createBreadcrumbs(
@@ -80,6 +92,13 @@ export default async function TourPage({ params }: TourPageProps) {
 
   return (
     <main className='pb-24 bg-page text-ink'>
+
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(touristTripSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <AEOAnswerSchema data={tour} />
       <BreadcrumbSchema items={breadcrumbItems} />
 

@@ -1,0 +1,12 @@
+{
+    "name": "Viora Lanka",
+    "description": "Bespoke luxury travel experiences, curated tours, and itineraries across Sri Lanka — the way through the island.",
+    "version": "1.0.0",
+    "endpoint": "https://cms.vioralanka.com/wp-json/wp/v2",
+    "capabilities": {
+        "tools": true,
+        "resources": true,
+        "prompts": false
+    },
+    "documentation": "https://vioralanka.com/llms.txt"
+}

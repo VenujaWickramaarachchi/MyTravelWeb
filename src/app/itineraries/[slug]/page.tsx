@@ -1,5 +1,7 @@
 import { getItinerary } from '@/lib/wordpress'
 
+import { notFound } from 'next/navigation'
+
 import ItineraryHeroGrid from '@/components/Itineraries/ItineraryHeroGrid'
 import ItineraryHeader from '@/components/Itineraries/ItineraryHeader'
 import ItinerarySidebar from '@/components/Itineraries/ItinerarySidebar'
@@ -42,7 +44,8 @@ export async function generateMetadata({
   return generateSEO({
     seoTitle: itinerary.seoTitle || itinerary.title,
     metaDescription: itinerary.metaDescription,
-    canonicalUrl: itinerary.canonicalUrl,
+    canonicalUrl:
+      itinerary.canonicalUrl || `https://vioralanka.com/itineraries/${itinerary.slug}`,
     noIndex: itinerary.noIndex,
     ogTitle: itinerary.ogTitle,
     ogDescription: itinerary.ogDescription,
@@ -50,23 +53,47 @@ export async function generateMetadata({
   })
 }
 
-export default async function ItineraryPage({ params }: Props) {
+export default async function ItineraryPage({ params }: {
+  params: Promise<{ slug: string }>
+}) {
   const { slug } = await params
 
   const itinerary = await getItinerary(slug)
 
   if (!itinerary) {
     return (
-      <main className='max-w-4xl mx-auto px-4 py-24 text-center space-y-4'>
-        <h1 className='font-serif text-3xl sm:text-4xl text-ink'>
-          Itinerary Not Found
-        </h1>
-        <p className='text-ink/70'>
-          The itinerary you are looking for is currently unavailable.
-        </p>
-      </main>
+      notFound()
     )
   }
+  const pageUrl = `https://vioralanka.com/itineraries/${itinerary.slug}`
+
+  const touristTripSchema = {
+    '@context': 'https://schema.org',
+    '@type': 'TouristTrip',
+    '@id': `${pageUrl}#itinerary`,
+    name: itinerary.seoTitle || itinerary.title,
+    description: itinerary.metaDescription,
+    url: pageUrl,
+    ...(itinerary.socialImage?.url ? { image: itinerary.socialImage.url } : {}),
+    provider: {
+      '@type': 'TravelAgency',
+      '@id': 'https://vioralanka.com/#organization',
+      name: 'Viora Lanka',
+      url: 'https://vioralanka.com',
+    },
+    // Optional: links the downloadable ACF itinerary PDF if present
+    ...(itinerary.itineraryPdf?.url
+      ? {
+        subjectOf: {
+          '@type': 'DigitalDocument',
+          name: `${itinerary.title} PDF Itinerary`,
+          encodingFormat: 'application/pdf',
+          url: itinerary.itineraryPdf.url,
+        },
+      }
+      : {}),
+  }
+
 
   const breadcrumbItems = createBreadcrumbs(
     'Itineraries',
@@ -76,6 +103,13 @@ export default async function ItineraryPage({ params }: Props) {
 
   return (
     <main className='pb-24 bg-page text-ink'>
+
+      <script
+        type='application/ld+json'
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(touristTripSchema).replace(/</g, '\\u003c'),
+        }}
+      />
       <AEOAnswerSchema data={itinerary} />
       <BreadcrumbSchema items={breadcrumbItems} />
 

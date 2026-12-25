@@ -1,0 +1,56 @@
+# Viora Lanka
+
+> Viora Lanka is a bespoke Sri Lankan travel agency offering curated luxury tours, private itineraries, and authentic island experiences — the way through the island.
+
+## Key Pages
+- [Home](https://vioralanka.com/): Overview of Viora Lanka and signature Sri Lankan journeys.
+- [Tours](https://vioralanka.com/tours): Curated luxury tour packages across Sri Lanka.
+- [Itineraries](https://vioralanka.com/itineraries): Day-by-day travel itineraries and downloadable guides.
+- [Destinations](https://vioralanka.com/destinations): Regions and highlights across the island.
+- [Experiences](https://vioralanka.com/experiences): Authentic cultural, culinary, wellness, and wildlife experiences.
+- [Attractions](https://vioralanka.com/attractions): Iconic landmarks, heritage sites, and natural wonders across Sri Lanka.
+- [Accommodations](https://vioralanka.com/accommodations): Handpicked boutique hotels, villas, and luxury sanctuaries.
+- [Travel Guides](https://vioralanka.com/travel-guides): Practical planning advice and seasonal tips for Sri Lanka.
+- [FAQs](https://vioralanka.com/faqs): Common questions about bespoke Sri Lankan travel and bookings.
+- [About](https://vioralanka.com/about): Our story, values, and travel philosophy.
+- [Contact](https://vioralanka.com/contact): Plan a custom Sri Lankan journey with our team.
+- [Testimonials](https://vioralanka.com/testimonials): Client feedback and travel stories.
+
+## Content Index
+### Tours
+- [All Tours](https://vioralanka.com/tours)
+- [Classic Sri Lanka](https://vioralanka.com/tours/classic-sri-lanka): 8-day cultural triangle exploration.
+- [Wildlife Encounters](https://vioralanka.com/tours/wildlife-encounters): Safaris and national parks.
+- [Tea Country Retreats](https://vioralanka.com/tours/tea-country): Plantations and hill stations.
+- [Coastal Journeys](https://vioralanka.com/tours/coastal): Beaches and southern coastline.
+
+### Itineraries (Downloadable Guides)
+- [All Itineraries](https://vioralanka.com/itineraries)
+- [Classic Circle](https://vioralanka.com/itineraries/classic-sri-lanka-14-days-by-a-local-expert)
+- [Island Discovery](https://vioralanka.com/itineraries/island-discovery-10-days-by-a-local-expert)
+- [Hill Country Escape](https://vioralanka.com/itineraries/hill-country-escape-7-days-by-a-local-expert)
+
+### Destinations
+- [All Destinations](https://vioralanka.com/destinations)
+- [Cultural Triangle](https://vioralanka.com/destinations/cultural-triangle)
+- [Galle](https://vioralanka.com/destinations/galle)
+- [Ella](https://vioralanka.com/destinations/ella)
+- [Nuwara Eliya](https://vioralanka.com/destinations/nuwara-eliya)
+- [Yala National Park](https://vioralanka.com/destinations/yala-national-park)
+- [Sigiriya](https://vioralanka.com/destinations/sigiriya)
+- [Kandy](https://vioralanka.com/destinations/kandy)
+
+### Experiences & Attractions
+- [All Experiences](https://vioralanka.com/experiences): Curated island activities and private encounters.
+- [All Attractions](https://vioralanka.com/attractions): Must-visit landmarks and heritage sites.
+
+### Travel Resources
+- [Accommodations](https://vioralanka.com/accommodations): Luxury stays and private villas.
+- [Travel Guides](https://vioralanka.com/travel-guides): Expert guides for traveling through Sri Lanka.
+- [FAQs](https://vioralanka.com/faqs): Answers to common travel and itinerary questions.
+- [Blog](https://vioralanka.com/blog): Travel stories and island insights.
+
+## Machine-Readable Endpoints
+- [MCP Server Card](https://vioralanka.com/.well-known/mcp/server-card.json): SEP-1649 server metadata for AI agents and MCP clients.
+- [Sitemap](https://vioralanka.com/sitemap.xml): XML sitemap with recent lastmod timestamps.
+- [Headless CMS API](https://cms.vioralanka.com/wp-json/wp/v2): WordPress REST API endpoint for content access.
